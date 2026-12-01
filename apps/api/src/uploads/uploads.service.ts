@@ -1,3 +1,4 @@
+import { PutObjectCommand, S3Client } from '@aws-sdk/client-s3';
 import { BadRequestException, Injectable } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { randomUUID } from 'node:crypto';
@@ -16,8 +17,8 @@ export const UPLOADS_DIR = join(process.cwd(), 'uploads');
 
 /**
  * Guarda imagenes y devuelve su URL publica.
- * Fase 1 local: disco. Al desplegar se agrega el driver Cloudflare R2 (R2_* en .env)
- * sin cambiar el contrato `saveImage(file) -> url`.
+ * Con las variables R2_* completas sube a Cloudflare R2 (persistente); si no, usa disco
+ * local (solo desarrollo: en Render el disco se borra en cada deploy).
  */
 @Injectable()
 export class UploadsService {
@@ -29,6 +30,21 @@ export class UploadsService {
       throw new BadRequestException('El archivo no es una imagen valida');
     }
     const name = `${randomUUID()}.${ext}`;
+
+    const r2 = this.r2();
+    if (r2) {
+      await r2.client.send(
+        new PutObjectCommand({
+          Bucket: r2.bucket,
+          Key: name,
+          Body: file.buffer,
+          ContentType: file.mimetype,
+          CacheControl: 'public, max-age=31536000, immutable',
+        }),
+      );
+      return `${r2.publicUrl}/${name}`;
+    }
+
     await mkdir(UPLOADS_DIR, { recursive: true });
     await writeFile(join(UPLOADS_DIR, name), file.buffer);
 
@@ -37,6 +53,31 @@ export class UploadsService {
       `http://localhost:${this.config.get('PORT', 3000)}`,
     );
     return `${base.replace(/\/$/, '')}/uploads/${name}`;
+  }
+
+  private r2Cache?: { client: S3Client; bucket: string; publicUrl: string } | null;
+
+  /** Cliente R2 si estan todas las variables R2_*; null => se usa disco local. */
+  private r2() {
+    if (this.r2Cache !== undefined) return this.r2Cache;
+    const accountId = this.config.get<string>('R2_ACCOUNT_ID');
+    const accessKeyId = this.config.get<string>('R2_ACCESS_KEY_ID');
+    const secretAccessKey = this.config.get<string>('R2_SECRET_ACCESS_KEY');
+    const bucket = this.config.get<string>('R2_BUCKET');
+    const publicUrl = this.config.get<string>('R2_PUBLIC_URL');
+    this.r2Cache =
+      accountId && accessKeyId && secretAccessKey && bucket && publicUrl
+        ? {
+            client: new S3Client({
+              region: 'auto',
+              endpoint: `https://${accountId}.r2.cloudflarestorage.com`,
+              credentials: { accessKeyId, secretAccessKey },
+            }),
+            bucket,
+            publicUrl: publicUrl.replace(/\/$/, ''),
+          }
+        : null;
+    return this.r2Cache;
   }
 
   /** Verifica los "magic bytes": no confiar solo en el mimetype que manda el navegador. */
