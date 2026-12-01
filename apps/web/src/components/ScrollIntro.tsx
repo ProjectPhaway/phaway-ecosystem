@@ -79,14 +79,14 @@ export function ScrollIntro() {
       aria-label="Bienvenida"
       className="relative h-dvh"
     >
-      <div className="intro-stage fixed inset-0 z-[55] overflow-hidden bg-ink">
+      <div className="intro-stage fixed inset-0 z-[55] overflow-hidden bg-ink [@media(min-aspect-ratio:7/5)]:bg-[linear-gradient(to_bottom,#0d2138,#0d2a45_50%,#0d2137)]">
         <picture>
           <source media="(max-width: 640px)" srcSet={IMG_MOBILE} />
           <img
             src={IMG}
             alt=""
             fetchPriority="high"
-            className="intro-img absolute inset-0 size-full object-cover will-change-transform"
+            className="intro-img absolute inset-0 size-full object-cover will-change-transform [@media(min-aspect-ratio:7/5)]:object-contain [@media(min-aspect-ratio:7/5)]:object-right"
           />
         </picture>
         {/* Veil para contraste del texto y desvanecido al final */}
