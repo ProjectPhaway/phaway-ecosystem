@@ -4,8 +4,8 @@ import { useLayoutEffect, useRef } from 'react';
 
 gsap.registerPlugin(ScrollTrigger);
 
-const IMG = '/brand/pieza-grafica-1.webp';
-const IMG_MOBILE = '/brand/pieza-grafica-1-m.webp';
+const IMG = '/brand/pieza-grafica-2.webp';
+const IMG_MOBILE = '/brand/pieza-grafica-2-m.webp';
 
 /**
  * Intro scroll-triggered a pantalla completa (estilo hannahlab.com).
