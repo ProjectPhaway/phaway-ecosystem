@@ -44,7 +44,7 @@ export function NewOrderPage() {
   const results = useMemo(() => {
     const q = search.trim().toLowerCase();
     if (!products.data) return [];
-    const list = products.data.filter((p) => p.isActive && p.variants.some((v) => v.stock > 0));
+    const list = products.data.filter((p) => p.isActive && (p.saleMode === 'custom' || p.variants.some((v) => v.stock > 0)));
     if (!q) return list.slice(0, 6);
     return list.filter((p) => p.name.toLowerCase().includes(q)).slice(0, 10);
   }, [products.data, search]);
@@ -55,11 +55,12 @@ export function NewOrderPage() {
   );
 
   const addVariant = (product: ProductDto, variant: ProductVariantDto) => {
-    if (variant.stock === 0) return;
+    const max = product.saleMode === 'custom' ? 999 : variant.stock;
+    if (max === 0) return;
     setLines((prev) => {
       const existing = prev.find((l) => l.variant.id === variant.id);
       if (existing) {
-        if (existing.quantity >= variant.stock) return prev;
+        if (existing.quantity >= max) return prev;
         return prev.map((l) => (l.variant.id === variant.id ? { ...l, quantity: l.quantity + 1 } : l));
       }
       return [...prev, { variant, product, quantity: 1 }];
@@ -68,7 +69,7 @@ export function NewOrderPage() {
   };
 
   const changeQty = (id: string, qty: number) =>
-    setLines((prev) => prev.map((l) => (l.variant.id === id ? { ...l, quantity: Math.max(1, Math.min(qty, l.variant.stock)) } : l)));
+    setLines((prev) => prev.map((l) => (l.variant.id === id ? { ...l, quantity: Math.max(1, Math.min(qty, l.product.saleMode === 'custom' ? 999 : l.variant.stock)) } : l)));
   const removeLine = (id: string) => setLines((prev) => prev.filter((l) => l.variant.id !== id));
 
   const onSubmit = async (e: React.FormEvent) => {
@@ -133,7 +134,7 @@ export function NewOrderPage() {
                   </div>
                   <ul className="mt-2 flex flex-wrap gap-1.5">
                     {p.variants.map((v) => {
-                      const stock = v.stock;
+                      const stock = p.saleMode === 'custom' ? 999 : v.stock;
                       const added = lines.find((l) => l.variant.id === v.id)?.quantity ?? 0;
                       return (
                         <li key={v.id}>
@@ -143,7 +144,7 @@ export function NewOrderPage() {
                             disabled={stock === 0 || added >= stock}
                             onClick={() => addVariant(p, v)}
                           >
-                            {v.size} / {v.color} · {stock > 0 ? `${stock} disp` : 'agotado'}
+                            {v.size} / {v.color} · {p.saleMode === 'custom' ? 'a pedido' : stock > 0 ? `${stock} disp` : 'agotado'}
                           </button>
                         </li>
                       );
@@ -175,7 +176,7 @@ export function NewOrderPage() {
                     <input
                       type="number"
                       min={1}
-                      max={l.variant.stock}
+                      max={l.product.saleMode === 'custom' ? 999 : l.variant.stock}
                       value={l.quantity}
                       onChange={(e) => changeQty(l.variant.id, Number(e.target.value))}
                       className="field w-20 tabular-nums"

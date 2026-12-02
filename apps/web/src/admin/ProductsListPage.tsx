@@ -147,7 +147,7 @@ export function ProductsListPage() {
                                 </td>
                                 <td className="px-4 py-3 text-right tabular-nums">{formatPrice(p.basePrice)}</td>
                                 <td className={`px-4 py-3 text-right tabular-nums ${view.isSoldOut ? 'font-bold text-alert' : ''}`}>
-                                  {view.totalStock}
+                                  {view.isCustom ? 'A pedido' : view.totalStock}
                                 </td>
                                 <td className="px-4 py-3">
                                   <div className="flex flex-wrap gap-1.5">

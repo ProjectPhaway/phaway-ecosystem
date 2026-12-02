@@ -65,7 +65,9 @@ export class OrdersService {
     const items = this.mergeItems(dto.items);
     const variants = await this.prisma.productVariant.findMany({
       where: { id: { in: items.map((i) => i.variantId) } },
-      include: { product: { select: { name: true, basePrice: true } } },
+      include: {
+        product: { select: { name: true, basePrice: true, saleMode: true } },
+      },
     });
     if (variants.length !== items.length) {
       throw new BadRequestException('Alguna variante no existe');
@@ -79,6 +81,7 @@ export class OrdersService {
         variantId: v.id,
         quantity: i.quantity,
         unitPrice,
+        tracksStock: v.product.saleMode === 'stock',
         snapshotName: `${v.product.name} - ${v.size} / ${v.color}`,
       };
     });
@@ -181,10 +184,16 @@ export class OrdersService {
    */
   private async applyStock(
     tx: Tx,
-    lines: { variantId: string; quantity: number; snapshotName: string }[],
+    lines: {
+      variantId: string;
+      quantity: number;
+      snapshotName: string;
+      tracksStock: boolean;
+    }[],
     effect: 'deduct' | 'restore',
   ) {
-    for (const l of lines) {
+    // Los productos a pedido no manejan inventario.
+    for (const l of lines.filter((x) => x.tracksStock)) {
       if (effect === 'restore') {
         await tx.productVariant.update({
           where: { id: l.variantId },

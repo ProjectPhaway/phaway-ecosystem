@@ -9,6 +9,8 @@ export function CatalogPage({ onSale = false }: { onSale?: boolean }) {
   const [params, setParams] = useSearchParams();
   const category = params.get('categoria') ?? undefined;
   const q = params.get('q') ?? undefined;
+  const tipo = params.get('tipo');
+  const saleMode = onSale ? undefined : tipo === 'personalizados' ? 'custom' : tipo === 'otros' ? 'stock' : undefined;
   const [search, setSearch] = useState(q ?? '');
 
   // Busqueda con espera corta para no consultar en cada tecla.
@@ -23,12 +25,20 @@ export function CatalogPage({ onSale = false }: { onSale?: boolean }) {
   }, [search, params, setParams]);
 
   const { data: categories } = useCategories();
-  const products = useProducts({ category, q, onSale: onSale || undefined });
+  const products = useProducts({ category, q, saleMode, onSale: onSale || undefined });
   const base = onSale ? '/liquidacion' : '/catalogo';
   const withCategory = (slug?: string) => {
     const next = new URLSearchParams(params);
     if (slug) next.set('categoria', slug);
     else next.delete('categoria');
+    const s = next.toString();
+    return `${base}${s ? `?${s}` : ''}`;
+  };
+
+  const withType = (value?: string) => {
+    const next = new URLSearchParams(params);
+    if (value) next.set('tipo', value);
+    else next.delete('tipo');
     const s = next.toString();
     return `${base}${s ? `?${s}` : ''}`;
   };
@@ -44,12 +54,30 @@ export function CatalogPage({ onSale = false }: { onSale?: boolean }) {
           <p className={`mt-4 max-w-lg text-lg ${onSale ? 'text-paper/70' : 'text-graphite'}`}>
             {onSale
               ? 'Prendas ya producidas a precio de salida. Cuando se acaba una talla, no vuelve.'
-              : 'Camisetas, shorts, chalecos, medias, camiseros y guantes de arquero.'}
+              : 'Camisetas, shorts, chalecos, medias, leggings, camiseros y guantes de arquero.'}
           </p>
         </div>
       </section>
 
       <div className="mx-auto max-w-[90rem] px-4 py-10 sm:px-8">
+        {!onSale && (
+          <nav aria-label="Tipo de producto" className="mb-6 flex flex-wrap gap-6 border-b border-line">
+            {[
+              [undefined, 'Todo el catálogo'],
+              ['personalizados', 'Uniformes personalizados'],
+              ['otros', 'Otros productos'],
+            ].map(([value, label]) => (
+              <Link
+                key={label}
+                to={withType(value)}
+                aria-current={(tipo ?? undefined) === value ? 'page' : undefined}
+                className={`-mb-px border-b-2 pb-3 font-semibold ${(tipo ?? undefined) === value ? 'border-ink' : 'border-transparent text-graphite hover:text-ink'}`}
+              >
+                {label}
+              </Link>
+            ))}
+          </nav>
+        )}
         <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
           <nav aria-label="Filtrar por categoría" className="-mx-4 overflow-x-auto px-4">
             <ul className="flex gap-2">

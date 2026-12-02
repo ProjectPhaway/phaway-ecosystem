@@ -1,4 +1,4 @@
-import { buildWhatsAppReservationMessage, buildWhatsAppUrl } from '@phaway/shared';
+import { buildWhatsAppQuoteMessage, buildWhatsAppReservationMessage, buildWhatsAppUrl } from '@phaway/shared';
 import { useState } from 'react';
 import { Link, useParams } from 'react-router';
 import { SizeGuideLink } from '../components/SizeGuide';
@@ -49,9 +49,19 @@ function ProductDetail({ view }: { view: ProductView }) {
 
   const variant = view.variantFor(size, color);
   const price = view.priceFor(variant);
-  const canReserve = !!variant && variant.stock > 0;
+  const canReserve = view.isCustom || (!!variant && variant.stock > 0);
 
-  const reserveUrl = canReserve
+  const quoteUrl = buildWhatsAppUrl(
+    buildWhatsAppQuoteMessage({
+      productName: product.name,
+      category: product.category.name,
+      price: Number(view.fromPrice).toFixed(2),
+      minQuantity: product.minQuantity,
+      url: `${SITE_URL}/producto/${product.slug}`,
+    }),
+  );
+
+  const reserveUrl = view.isCustom ? quoteUrl : variant && variant.stock > 0
     ? buildWhatsAppUrl(
         buildWhatsAppReservationMessage({
           productName: product.name,
@@ -63,6 +73,12 @@ function ProductDetail({ view }: { view: ProductView }) {
         }),
       )
     : undefined;
+
+  const details = [
+    ['Tela', product.fabric],
+    ['Cuello', product.collar],
+    ['Acabado', product.finish],
+  ].filter((d): d is [string, string] => !!d[1]);
 
   const hint = !color ? 'Elige un color' : !size ? 'Elige una talla' : !canReserve ? 'Sin stock en esa combinación' : null;
 
@@ -101,13 +117,42 @@ function ProductDetail({ view }: { view: ProductView }) {
         </nav>
         <h1 className="display mt-3 text-[clamp(2.5rem,5vw,4.5rem)]">{product.name}</h1>
         <div className="mt-5 flex items-center gap-3">
-          <p className="text-3xl font-bold tabular-nums">{formatPrice(price)}</p>
+          <p className="text-3xl font-bold tabular-nums">
+            {view.isCustom && <span className="text-base font-normal text-graphite">Desde </span>}
+            {formatPrice(view.isCustom ? view.fromPrice : price)}
+          </p>
           {product.isOnSale && (
             <span className="bg-spark px-3 py-1 text-xs font-bold text-paper">Liquidación</span>
           )}
         </div>
 
-        {view.isSoldOut ? (
+        {details.length > 0 && (
+          <dl className="mt-6 grid grid-cols-[auto_1fr] gap-x-6 gap-y-1.5 text-sm">
+            {details.map(([label, value]) => (
+              <div key={label} className="contents">
+                <dt className="font-semibold">{label}</dt>
+                <dd className="text-graphite">{value}</dd>
+              </div>
+            ))}
+          </dl>
+        )}
+
+        {(product.referenceSize || view.isCustom) && (
+          <div className="mt-6 flex flex-wrap items-center justify-between gap-3 text-sm">
+            {product.referenceSize && <p>Talla de la foto: <strong>{product.referenceSize}</strong></p>}
+            {view.isCustom && <SizeGuideLink url={product.sizeGuideUrl} className="link-spark font-semibold" />}
+          </div>
+        )}
+
+        {view.isCustom ? (
+          <div className="mt-6 border border-ink p-4">
+            <p className="font-semibold">Fabricado a pedido para tu equipo</p>
+            <p className="mt-1 text-sm text-graphite">
+              {product.minQuantity ? `Pedido mínimo: ${product.minQuantity} unidades. ` : ''}
+              El precio final depende de la tela y el acabado.
+            </p>
+          </div>
+        ) : view.isSoldOut ? (
           <p className="mt-8 border border-ink p-4 font-semibold">
             Agotado. Escríbenos y te avisamos si vuelve a entrar.
           </p>
@@ -129,7 +174,7 @@ function ProductDetail({ view }: { view: ProductView }) {
             <fieldset className="mt-6">
               <div className="flex items-baseline justify-between">
                 <legend className="font-semibold">Talla</legend>
-                <SizeGuideLink className="link-spark text-sm font-semibold" />
+                <SizeGuideLink url={product.sizeGuideUrl} className="link-spark text-sm font-semibold" />
               </div>
               <div className="mt-3 flex flex-wrap gap-2">
                 {view.sizes.map((s) => {
@@ -169,10 +214,12 @@ function ProductDetail({ view }: { view: ProductView }) {
           onClick={(e) => !canReserve && e.preventDefault()}
           className={`btn btn-whatsapp mt-4 w-full text-base ${canReserve ? '' : 'pointer-events-none opacity-40'}`}
         >
-          Reservar por WhatsApp
+          {view.isCustom ? 'Cotizar por WhatsApp' : 'Reservar por WhatsApp'}
         </a>
         <p className="mt-3 text-sm text-graphite">
-          Te confirmamos disponibilidad y los pasos para pagar y recibir tu pedido.
+          {view.isCustom
+            ? 'Cuéntanos tu escudo, colores y cantidades y armamos tu cotización.'
+            : 'Te confirmamos disponibilidad y los pasos para pagar y recibir tu pedido.'}
         </p>
 
         {product.description && (

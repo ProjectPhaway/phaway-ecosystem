@@ -22,6 +22,7 @@ const CATEGORIES = [
   { slug: 'medias', name: 'Medias', sortOrder: 5 },
   { slug: 'camiseros', name: 'Camiseros', sortOrder: 6 },
   { slug: 'guantes-arquero', name: 'Guantes de arquero', sortOrder: 7 },
+  { slug: 'leggings', name: 'Leggings', sortOrder: 8 },
 ];
 
 const USERS: { envPrefix: string; role: UserRole; name: string }[] = [

@@ -15,9 +15,14 @@ export function ProductCard({ product }: { product: ProductDto }) {
           loading="lazy"
           className={`size-full object-cover transition-transform duration-500 group-hover:scale-[1.03] ${view.isSoldOut ? 'opacity-40 grayscale' : ''}`}
         />
-        {product.isOnSale && !view.isSoldOut && (
+        {product.isOnSale && !view.isSoldOut && !view.isCustom && (
           <span className="absolute bottom-0 left-0 bg-spark px-3 py-1.5 text-xs font-bold text-paper">
             Liquidación
+          </span>
+        )}
+        {view.isCustom && (
+          <span className="absolute bottom-0 left-0 bg-ink px-3 py-1.5 text-xs font-bold text-paper">
+            A pedido
           </span>
         )}
         {view.isSoldOut && (
@@ -30,11 +35,12 @@ export function ProductCard({ product }: { product: ProductDto }) {
         <div className="min-w-0">
           <h3 className="truncate font-semibold group-hover:underline">{product.name}</h3>
           <p className="text-sm text-graphite">
-            {product.category.name} · {view.colors.length} {view.colors.length === 1 ? 'color' : 'colores'}
+            {product.category.name} ·{' '}
+            {view.isCustom ? 'Personalizado' : `${view.colors.length} ${view.colors.length === 1 ? 'color' : 'colores'}`}
           </p>
         </div>
         <p className="shrink-0 font-bold tabular-nums">
-          {hasRange && <span className="text-sm font-normal text-graphite">desde </span>}
+          {(hasRange || view.isCustom) && <span className="text-sm font-normal text-graphite">desde </span>}
           {formatPrice(view.fromPrice)}
         </p>
       </div>

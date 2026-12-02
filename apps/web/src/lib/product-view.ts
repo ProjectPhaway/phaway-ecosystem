@@ -32,8 +32,13 @@ export class ProductView {
     return this.product.variants.reduce((sum, v) => sum + v.stock, 0);
   }
 
+  get isCustom(): boolean {
+    return this.product.saleMode === 'custom';
+  }
+
+  /** A pedido nunca esta "agotado": se fabrica cuando se cotiza. */
   get isSoldOut(): boolean {
-    return this.totalStock === 0;
+    return !this.isCustom && this.totalStock === 0;
   }
 
   get colors(): string[] {

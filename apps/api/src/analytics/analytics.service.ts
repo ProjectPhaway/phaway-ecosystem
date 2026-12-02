@@ -53,7 +53,7 @@ export class AnalyticsService {
       }),
       this.prisma.order.count({ where: { status: 'pending' } }),
       this.prisma.productVariant.count({
-        where: { stock: { lte: lowStockThreshold }, product: { isActive: true } },
+        where: { stock: { lte: lowStockThreshold }, product: { isActive: true, saleMode: 'stock' } },
       }),
     ]);
 
@@ -183,7 +183,7 @@ export class AnalyticsService {
 
   async lowStock(threshold = 3): Promise<LowStockRow[]> {
     const variants = await this.prisma.productVariant.findMany({
-      where: { stock: { lte: threshold }, product: { isActive: true } },
+      where: { stock: { lte: threshold }, product: { isActive: true, saleMode: 'stock' } },
       orderBy: [{ stock: 'asc' }, { product: { name: 'asc' } }],
       take: 50,
       include: { product: { select: { id: true, name: true, slug: true } } },

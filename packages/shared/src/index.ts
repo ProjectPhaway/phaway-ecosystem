@@ -89,6 +89,8 @@ export interface ProductVariantDto {
   priceOverride: string | null;
 }
 
+export type SaleMode = 'stock' | 'custom';
+
 export interface ProductDto {
   id: string;
   slug: string;
@@ -99,6 +101,13 @@ export interface ProductDto {
   isActive: boolean;
   mainImageUrl: string;
   galleryImages: string[];
+  saleMode: SaleMode;
+  minQuantity: number | null;
+  sizeGuideUrl: string | null;
+  referenceSize: string | null;
+  fabric: string | null;
+  collar: string | null;
+  finish: string | null;
   category: CategoryDto;
   variants: ProductVariantDto[];
 }
@@ -126,6 +135,13 @@ export interface ProductInput {
   isActive: boolean;
   mainImageUrl: string;
   galleryImages: string[];
+  saleMode: SaleMode;
+  minQuantity?: number | null;
+  sizeGuideUrl?: string | null;
+  referenceSize?: string;
+  fabric?: string;
+  collar?: string;
+  finish?: string;
   variants: {
     id?: string;
     size: string;
@@ -142,6 +158,27 @@ export interface WhatsAppReservation {
   color: string;
   price: string;
   url: string;
+}
+
+/** Mensaje para cotizar un producto a pedido: no exige talla ni color. */
+export function buildWhatsAppQuoteMessage(r: {
+  productName: string;
+  category: string;
+  price: string;
+  minQuantity: number | null;
+  url: string;
+}): string {
+  return [
+    'Hola Phaway, quiero cotizar este modelo personalizado:',
+    '',
+    `Producto: ${r.productName}`,
+    `Categoria: ${r.category}`,
+    `Precio referencial: desde S/ ${r.price}`,
+    ...(r.minQuantity ? [`Pedido minimo: ${r.minQuantity} unidades`] : []),
+    `Link: ${r.url}`,
+    '',
+    'Quisiera los pasos para cotizar para mi equipo.',
+  ].join('\n');
 }
 
 /** Mensaje prellenado de "Reservar por WhatsApp" (plan, seccion 11). */

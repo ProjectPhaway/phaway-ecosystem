@@ -3,12 +3,14 @@ import {
   ArrayMaxSize,
   IsArray,
   IsBoolean,
+  IsIn,
   IsInt,
   IsNotEmpty,
   IsOptional,
   IsString,
   IsUrl,
   Matches,
+  Max,
   MaxLength,
   Min,
   ValidateNested,
@@ -77,6 +79,44 @@ export class CreateProductDto {
   mainImageUrl!: string;
 
   @IsOptional()
+  @IsIn(['stock', 'custom'])
+  saleMode?: 'stock' | 'custom';
+
+  @IsOptional()
+  @IsInt()
+  @Min(1)
+  @Max(999)
+  minQuantity?: number | null;
+
+  @IsOptional()
+  @IsUrl({ require_tld: false })
+  sizeGuideUrl?: string | null;
+
+  @IsOptional()
+  @Transform(trim)
+  @IsString()
+  @MaxLength(20)
+  referenceSize?: string | null;
+
+  @IsOptional()
+  @Transform(trim)
+  @IsString()
+  @MaxLength(80)
+  fabric?: string | null;
+
+  @IsOptional()
+  @Transform(trim)
+  @IsString()
+  @MaxLength(80)
+  collar?: string | null;
+
+  @IsOptional()
+  @Transform(trim)
+  @IsString()
+  @MaxLength(120)
+  finish?: string | null;
+
+  @IsOptional()
   @IsArray()
   @ArrayMaxSize(10)
   @IsUrl({ require_tld: false }, { each: true })
@@ -92,6 +132,10 @@ export class CreateProductDto {
 export class UpdateProductDto extends CreateProductDto {}
 
 export class ProductQueryDto {
+  @IsOptional()
+  @IsIn(['stock', 'custom'])
+  saleMode?: 'stock' | 'custom';
+
   @IsOptional()
   @IsString()
   category?: string;

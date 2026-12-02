@@ -5,6 +5,8 @@ import { Controller, useFieldArray, useForm } from 'react-hook-form';
 import { Link, useNavigate, useParams } from 'react-router';
 import { z } from 'zod';
 import { ErrorNotice } from '../components/States';
+import { api } from '../lib/api-client';
+import { imageCompressor } from '../lib/image-compressor';
 import { useAdminProduct, useCategories, useSaveProduct } from '../lib/queries';
 import { ImageUploader } from './ImageUploader';
 
@@ -19,6 +21,13 @@ const schema = z.object({
   isOnSale: z.boolean(),
   isActive: z.boolean(),
   images: z.array(z.string()).min(1, 'Sube al menos una foto'),
+  saleMode: z.enum(['stock', 'custom']),
+  minQuantity: z.string().trim().regex(/^([1-9]\d{0,2})?$/, 'Número de 1 a 999'),
+  sizeGuideUrl: z.string(),
+  referenceSize: z.string().max(20, 'Máximo 20 caracteres'),
+  fabric: z.string().max(80, 'Máximo 80 caracteres'),
+  collar: z.string().max(80, 'Máximo 80 caracteres'),
+  finish: z.string().max(120, 'Máximo 120 caracteres'),
   variants: z
     .array(
       z.object({
@@ -28,8 +37,10 @@ const schema = z.object({
         stock: z.string().trim().regex(/^\d+$/, 'Número'),
         priceOverride: z.string().trim().regex(MONEY, 'Ej. 59.90').or(z.literal('')),
       }),
-    )
-    .min(1, 'Agrega al menos una talla con su color y stock'),
+    ),
+}).refine((v) => v.saleMode === 'custom' || v.variants.length > 0, {
+  path: ['variants'],
+  message: 'Agrega al menos una talla con su color y stock',
 });
 type FormValues = z.infer<typeof schema>;
 
@@ -41,6 +52,13 @@ const EMPTY: FormValues = {
   isOnSale: false,
   isActive: true,
   images: [],
+  saleMode: 'stock',
+  minQuantity: '10',
+  sizeGuideUrl: '',
+  referenceSize: '',
+  fabric: '',
+  collar: '',
+  finish: '',
   variants: [],
 };
 
@@ -53,6 +71,13 @@ function toForm(p: ProductDto): FormValues {
     isOnSale: p.isOnSale,
     isActive: p.isActive,
     images: [p.mainImageUrl, ...p.galleryImages],
+    saleMode: p.saleMode,
+    minQuantity: p.minQuantity ? String(p.minQuantity) : p.saleMode === 'stock' ? '10' : '',
+    sizeGuideUrl: p.sizeGuideUrl ?? '',
+    referenceSize: p.referenceSize ?? '',
+    fabric: p.fabric ?? '',
+    collar: p.collar ?? '',
+    finish: p.finish ?? '',
     variants: p.variants.map((v) => ({
       id: v.id,
       size: v.size,
@@ -73,7 +98,18 @@ function toInput(v: FormValues): ProductInput {
     isActive: v.isActive,
     mainImageUrl: v.images[0],
     galleryImages: v.images.slice(1),
-    variants: v.variants.map((x) => ({
+    saleMode: v.saleMode,
+    minQuantity: v.saleMode === 'custom' && v.minQuantity ? Number(v.minQuantity) : null,
+    sizeGuideUrl: v.sizeGuideUrl || null,
+    referenceSize: v.referenceSize.trim(),
+    fabric: v.fabric.trim(),
+    collar: v.collar.trim(),
+    finish: v.finish.trim(),
+    // A pedido sin tallas: una variante generica para poder registrarlo en pedidos.
+    variants: (v.variants.length
+      ? v.variants
+      : [{ id: undefined, size: 'A pedido', color: 'Personalizado', stock: '0', priceOverride: '' }]
+    ).map((x) => ({
       ...(x.id && { id: x.id }),
       size: x.size,
       color: x.color,
@@ -105,9 +141,26 @@ function ProductForm({ id, initial, slug }: { id?: string; initial: FormValues; 
     control,
     handleSubmit,
     getValues,
+    watch,
+    setValue,
     formState: { errors, isDirty },
   } = useForm<FormValues>({ resolver: zodResolver(schema), defaultValues: initial });
   const variants = useFieldArray({ control, name: 'variants' });
+  const isCustom = watch('saleMode') === 'custom';
+  const sizeGuideUrl = watch('sizeGuideUrl');
+  const [guideState, setGuideState] = useState<{ busy: boolean; error?: string }>({ busy: false });
+
+  const uploadGuide = async (file?: File) => {
+    if (!file) return;
+    setGuideState({ busy: true });
+    try {
+      const url = await api.uploadImage(await imageCompressor.compress(file));
+      setValue('sizeGuideUrl', url, { shouldDirty: true });
+      setGuideState({ busy: false });
+    } catch (e) {
+      setGuideState({ busy: false, error: e instanceof Error ? e.message : 'No se pudo subir la guía' });
+    }
+  };
 
   const addQuickSizes = () => {
     const color = quickColor.trim();
@@ -161,6 +214,24 @@ function ProductForm({ id, initial, slug }: { id?: string; initial: FormValues; 
         <section aria-labelledby="data-title" className="space-y-5">
           <h2 id="data-title" className="text-lg font-bold">Datos</h2>
 
+          <fieldset>
+            <legend className="text-sm font-semibold">Modalidad</legend>
+            <div className="mt-1.5 grid gap-3 sm:grid-cols-2">
+              {[
+                ['stock', 'En stock', 'Se vende lo que hay; el pedido descuenta inventario.'],
+                ['custom', 'Personalizado a pedido', 'Se cotiza por WhatsApp, sin stock ni talla obligatoria.'],
+              ].map(([value, label, hint]) => (
+                <label key={value} className="flex cursor-pointer gap-3 border border-line p-3 has-checked:border-ink">
+                  <input type="radio" value={value} className="mt-1 size-4 accent-ink" {...register('saleMode')} />
+                  <span>
+                    <span className="block font-semibold">{label}</span>
+                    <span className="block text-sm text-graphite">{hint}</span>
+                  </span>
+                </label>
+              ))}
+            </div>
+          </fieldset>
+
           <Field label="Nombre" error={errors.name?.message}>
             <input className="field" aria-invalid={!!errors.name} placeholder="Camiseta Koala verde" {...register('name')} />
           </Field>
@@ -183,6 +254,44 @@ function ProductForm({ id, initial, slug }: { id?: string; initial: FormValues; 
             <textarea className="field min-h-28" {...register('description')} />
           </Field>
 
+          <div className="grid gap-5 sm:grid-cols-2">
+            <Field label="Tela" hint="Opcional" error={errors.fabric?.message}>
+              <input className="field" placeholder="Slim fit" {...register('fabric')} />
+            </Field>
+            <Field label="Cuello" hint="Opcional" error={errors.collar?.message}>
+              <input className="field" placeholder="Cuello V" {...register('collar')} />
+            </Field>
+            <Field label="Acabado" hint="Opcional" error={errors.finish?.message}>
+              <input className="field" placeholder="Bordado, sublimado, termosellado" {...register('finish')} />
+            </Field>
+            <Field label="Talla de la foto" hint="Opcional" error={errors.referenceSize?.message}>
+              <input className="field" placeholder="M" {...register('referenceSize')} />
+            </Field>
+            {isCustom && (
+              <Field label="Pedido mínimo" hint="Unidades" error={errors.minQuantity?.message}>
+                <input className="field tabular-nums" inputMode="numeric" {...register('minQuantity')} />
+              </Field>
+            )}
+          </div>
+
+          <div>
+            <p className="text-sm font-semibold">Guía de tallas de este modelo</p>
+            <p className="text-sm text-graphite">Si no subes una, se muestra la guía general.</p>
+            <div className="mt-2 flex flex-wrap items-center gap-3">
+              {sizeGuideUrl && <img src={sizeGuideUrl} alt="Guía de tallas subida" className="h-20 border border-line" />}
+              <label className="btn btn-outline cursor-pointer">
+                {guideState.busy ? 'Subiendo…' : sizeGuideUrl ? 'Cambiar guía' : 'Subir guía'}
+                <input type="file" accept="image/jpeg,image/png,image/webp" className="sr-only" disabled={guideState.busy} onChange={(e) => uploadGuide(e.target.files?.[0])} />
+              </label>
+              {sizeGuideUrl && (
+                <button type="button" className="text-sm font-semibold text-alert hover:underline" onClick={() => setValue('sizeGuideUrl', '', { shouldDirty: true })}>
+                  Quitar
+                </button>
+              )}
+            </div>
+            {guideState.error && <p role="alert" className="mt-2 text-sm text-alert">{guideState.error}</p>}
+          </div>
+
           <fieldset className="space-y-3 border-t border-line pt-5">
             <legend className="sr-only">Visibilidad</legend>
             <Check label="Mostrar en la tienda" hint="Si lo desmarcas, el producto queda oculto pero no se borra." {...register('isActive')} />
@@ -197,7 +306,9 @@ function ProductForm({ id, initial, slug }: { id?: string; initial: FormValues; 
           <div>
             <h2 id="variants-title" className="text-lg font-bold">Tallas, colores y stock</h2>
             <p className="mt-1 text-sm text-graphite">
-              Una fila por cada combinación. El precio especial es opcional: si lo dejas vacío se usa el precio del producto.
+              {isCustom
+                ? 'Opcional en productos a pedido: puedes dejarlo vacío. El stock no se usa.'
+                : 'Una fila por cada combinación. El precio especial es opcional: si lo dejas vacío se usa el precio del producto.'}
             </p>
           </div>
           <div className="flex w-full flex-wrap items-end gap-3 sm:w-auto">

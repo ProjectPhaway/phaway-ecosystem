@@ -35,6 +35,7 @@ export class CatalogService {
       where: {
         isActive: true,
         ...(query.onSale !== undefined && { isOnSale: query.onSale }),
+        ...(query.saleMode && { saleMode: query.saleMode }),
         ...(query.category && { category: { slug: query.category } }),
         ...(query.q && {
           name: { contains: query.q, mode: 'insensitive' as const },
@@ -169,6 +170,13 @@ export class CatalogService {
       isActive: dto.isActive ?? true,
       mainImageUrl: dto.mainImageUrl,
       galleryImages: dto.galleryImages ?? [],
+      saleMode: dto.saleMode ?? 'stock',
+      minQuantity: dto.saleMode === 'custom' ? (dto.minQuantity ?? null) : null,
+      sizeGuideUrl: dto.sizeGuideUrl || null,
+      referenceSize: dto.referenceSize || null,
+      fabric: dto.fabric || null,
+      collar: dto.collar || null,
+      finish: dto.finish || null,
     };
   }
 

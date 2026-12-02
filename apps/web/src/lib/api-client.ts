@@ -48,6 +48,7 @@ export class ApiError extends Error {
 }
 
 export interface ProductFilters {
+  saleMode?: 'stock' | 'custom';
   category?: string;
   onSale?: boolean;
   q?: string;
@@ -77,6 +78,7 @@ export class ApiClient {
     if (filters.category) params.set('category', filters.category);
     if (filters.onSale !== undefined) params.set('onSale', String(filters.onSale));
     if (filters.q) params.set('q', filters.q);
+    if (filters.saleMode) params.set('saleMode', filters.saleMode);
     const qs = params.toString();
     return this.request<ProductDto[]>('GET', `/products${qs ? `?${qs}` : ''}`);
   }

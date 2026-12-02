@@ -6,17 +6,19 @@ import { useSizeGuide } from '../lib/queries';
  * cierra con Esc, atrapa el foco y se muestra sobre todo lo demas.
  * La URL de la imagen viene de /settings/size-guide (editable desde el panel).
  */
-export function SizeGuideLink({ className = '' }: { className?: string }) {
+export function SizeGuideLink({ className = '', url }: { className?: string; url?: string | null }) {
   const [open, setOpen] = useState(false);
   const guide = useSizeGuide();
-  if (!guide.data?.url) return null;
+  // La guia propia del producto tiene prioridad sobre la general.
+  const src = url || guide.data?.url;
+  if (!src) return null;
 
   return (
     <>
       <button type="button" onClick={() => setOpen(true)} className={className}>
         Guía de tallas
       </button>
-      <SizeGuideDialog open={open} onClose={() => setOpen(false)} src={guide.data.url} />
+      <SizeGuideDialog open={open} onClose={() => setOpen(false)} src={src} />
     </>
   );
 }
