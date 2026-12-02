@@ -45,7 +45,7 @@ export function ScrollIntro() {
           trigger: el,
           start: 'top top',
           end: 'bottom top',
-          scrub: 0.6,
+          scrub: 0.15,
           onLeave: () => {
             if (!html.classList.contains('phaway-intro-active')) return;
             html.classList.remove('phaway-intro-active');
@@ -54,7 +54,8 @@ export function ScrollIntro() {
         },
         defaults: { ease: 'none' },
       })
-        .to('.intro-img', { scale: 1.15, filter: 'brightness(0.55)' }, 0)
+        .to('.intro-img', { scale: 1.15 }, 0)
+        .to('.intro-dim', { opacity: 0.45 }, 0)
         .to('.intro-word', { y: -40, opacity: 0 }, 0)
         .to('.intro-hint', { opacity: 0, y: -10, duration: 0.3 }, 0)
         .to('.intro-veil', { opacity: 1 }, 0.35)
@@ -89,6 +90,8 @@ export function ScrollIntro() {
             className="intro-img absolute inset-0 size-full object-cover will-change-transform [@media(min-aspect-ratio:7/5)]:object-contain [@media(min-aspect-ratio:7/5)]:object-right"
           />
         </picture>
+        {/* Oscurece todo el escenario (foto y fondo) para que no se note el borde de la foto */}
+        <div aria-hidden="true" className="intro-dim pointer-events-none absolute inset-0 bg-ink opacity-0" />
         {/* Veil para contraste del texto y desvanecido al final */}
         <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-b from-ink/50 via-ink/20 to-ink/70" />
         <div aria-hidden="true" className="intro-veil pointer-events-none absolute inset-0 bg-paper opacity-0" />
