@@ -44,7 +44,7 @@ export function CatalogPage({ onSale = false }: { onSale?: boolean }) {
           <p className={`mt-4 max-w-lg text-lg ${onSale ? 'text-paper/70' : 'text-graphite'}`}>
             {onSale
               ? 'Prendas ya producidas a precio de salida. Cuando se acaba una talla, no vuelve.'
-              : 'Camisetas, shorts, chalecos, medias, balones y guantes de arquero.'}
+              : 'Camisetas, shorts, chalecos, medias, camiseros y guantes de arquero.'}
           </p>
         </div>
       </section>

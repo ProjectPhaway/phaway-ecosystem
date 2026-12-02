@@ -20,7 +20,7 @@ const CATEGORIES = [
   { slug: 'chalecos', name: 'Chalecos', sortOrder: 3 },
   { slug: 'buzos', name: 'Buzos', sortOrder: 4 },
   { slug: 'medias', name: 'Medias', sortOrder: 5 },
-  { slug: 'balones', name: 'Balones', sortOrder: 6 },
+  { slug: 'camiseros', name: 'Camiseros', sortOrder: 6 },
   { slug: 'guantes-arquero', name: 'Guantes de arquero', sortOrder: 7 },
 ];
 
