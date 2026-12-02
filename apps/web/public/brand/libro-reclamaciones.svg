@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 190" role="img" aria-label="Libro de Reclamaciones">
+  <rect width="300" height="190" fill="#fff"/>
+  <g fill="#0055a8" font-family="Arial, Helvetica, sans-serif" font-weight="700" font-size="26" text-anchor="middle">
+    <text x="150" y="36" textLength="116" lengthAdjust="spacingAndGlyphs">LIBRO DE</text>
+    <text x="150" y="66" textLength="220" lengthAdjust="spacingAndGlyphs">RECLAMACIONES</text>
+  </g>
+  <g fill="#0055a8">
+    <path d="M66 140 78 87q38-12 70 14v56q-34-27-82-17Z"/>
+    <path d="m234 140-12-53q-38-12-70 14v56q34-27 82-17Z"/>
+    <path d="m68 96-8 5-24 62q58-3 90 6 8 8 24 8t24-8q32-9 90-6l-24-62-8-5 18 58q-56-6-84 9h-32q-28-15-84-9Z"/>
+  </g>
+</svg>

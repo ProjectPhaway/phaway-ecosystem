@@ -196,6 +196,7 @@ function CustomTeaser() {
             Diseñamos con tu escudo, tus colores y los auspiciadores del equipo. Cada camiseta
             sale con el nombre y número de su jugador.
           </p>
+          <p className="mt-3 font-semibold">Pedido mínimo: 10 unidades.</p>
           <ol className="mt-8 max-w-lg divide-y divide-ink border-y border-ink">
             {[
               ['Cuéntanos tu idea', 'Colores, escudo, cantidades y tallas por dama y varón.'],
@@ -330,8 +331,8 @@ function ShippingSection() {
 function Reasons() {
   const items = [
     { Icon: IconTruck, title: 'Envíos a todo el Perú', text: 'Despachamos por agencia a tu ciudad, con seguimiento del pedido.' },
-    { Icon: IconShield, title: 'Pago 50/50', text: 'En uniformes a medida pagas la mitad al iniciar y la otra mitad al recibir.' },
-    { Icon: IconSpark, title: 'Sublimado que dura', text: 'El color va dentro de la tela: no se cuartea ni se despega con el lavado.' },
+    { Icon: IconShield, title: 'Pago 50/50', text: 'En uniformes personalizados pagas la mitad al iniciar y la otra mitad al recibir.' },
+    { Icon: IconSpark, title: 'Sublimado que dura', text: 'La tinta se funde con la fibra: colores, nombres y números siguen intactos lavado tras lavado, sin cuartearse ni despegarse.' },
   ];
   return (
     <section className="water mx-auto max-w-[90rem] px-4 py-20 sm:px-8" aria-label="Por qué Phaway">

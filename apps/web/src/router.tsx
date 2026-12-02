@@ -1,6 +1,7 @@
 import { lazy } from 'react';
 import { createBrowserRouter } from 'react-router';
 import { CatalogPage } from './pages/CatalogPage';
+import { ComplaintsPage } from './pages/ComplaintsPage';
 import { ContactPage } from './pages/ContactPage';
 import { CustomPage } from './pages/CustomPage';
 import { HomePage } from './pages/HomePage';
@@ -40,6 +41,7 @@ export const router = createBrowserRouter([
       { path: 'producto/:slug', element: <ProductPage /> },
       { path: 'personalizados', element: <CustomPage /> },
       { path: 'contacto', element: <ContactPage /> },
+      { path: 'libro-de-reclamaciones', element: <ComplaintsPage /> },
       { path: '*', element: <NotFoundPage /> },
     ],
   },

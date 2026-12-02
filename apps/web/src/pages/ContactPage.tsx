@@ -1,4 +1,5 @@
 import { buildWhatsAppUrl } from '@phaway/shared';
+import { Link } from 'react-router';
 import { IconClock, IconFacebook, IconInstagram, IconMapPin, IconStore, IconTiktok } from '../components/icons';
 import { CONTACT, SOCIAL, STORE } from '../config';
 
@@ -36,17 +37,16 @@ export function ContactPage() {
           <h2 className="text-xl font-bold">Envíos y pagos</h2>
           <ul className="mt-3 max-w-md space-y-3 text-graphite">
             <li>Enviamos a todo el Perú por agencia. El costo del envío depende del destino.</li>
-            <li>Uniformes a medida: 50% de adelanto para iniciar y 50% al momento de la entrega.</li>
+            <li>Uniformes personalizados (mínimo 10 unidades): 50% de adelanto para iniciar y 50% al momento de la entrega.</li>
             <li>Productos de catálogo y liquidación: se reservan por WhatsApp y se confirman con el pago.</li>
           </ul>
 
           <h2 id="reclamaciones" className="mt-12 scroll-mt-24 text-xl font-bold">
             Libro de Reclamaciones
           </h2>
-          <p className="mt-3 max-w-md text-graphite">
-            Conforme al Código de Protección y Defensa del Consumidor, puedes registrar tu queja o
-            reclamo escribiéndonos por WhatsApp. El formulario virtual estará disponible pronto.
-          </p>
+          <Link to="/libro-de-reclamaciones" className="mt-3 block w-40 border border-line p-2">
+            <img src="/brand/libro-reclamaciones.svg" alt="Abrir el Libro de Reclamaciones" className="w-full" />
+          </Link>
         </section>
       </div>
 

@@ -132,7 +132,7 @@ function Footer() {
         <div>
           <img src="/brand/phaway-blanco.png" alt="Phaway" className="h-20 w-auto" />
           <p className="mt-5 max-w-xs text-sm text-paper/70">
-            Uniformes deportivos sublimados a medida y prendas listas para entrenar.
+            Uniformes deportivos sublimados personalizados y prendas listas para entrenar.
             Hecho en Perú.
           </p>
           <ul className="mt-6 flex gap-3" aria-label="Redes sociales">
@@ -160,7 +160,7 @@ function Footer() {
           <Link to="/">Inicio</Link>
           <Link to="/catalogo">Catálogo</Link>
           <Link to="/liquidacion">Liquidación</Link>
-          <Link to="/personalizados">Uniformes a medida</Link>
+          <Link to="/personalizados">Uniformes personalizados</Link>
         </FooterCol>
 
         <FooterCol title="Contacto">
@@ -176,10 +176,8 @@ function Footer() {
         <FooterCol title="Ayuda">
           <Link to="/contacto">Envíos y pagos</Link>
           <SizeGuideLink className="text-left hover:underline" />
-          <Link to="/contacto#reclamaciones">Libro de Reclamaciones</Link>
-          <Link to="/admin" className="link-spark inline-flex items-center gap-1.5">
-            <IconUser className="size-4" />
-            Ingreso administrador
+          <Link to="/libro-de-reclamaciones" className="mt-1 block w-36 bg-paper p-1.5">
+            <img src="/brand/libro-reclamaciones.svg" alt="Libro de Reclamaciones" className="w-full" />
           </Link>
         </FooterCol>
       </div>
