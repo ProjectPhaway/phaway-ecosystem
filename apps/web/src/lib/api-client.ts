@@ -1,6 +1,9 @@
 import type {
   AdminUserDto,
   CategoryDto,
+  ComplaintDto,
+  ComplaintInput,
+  ComplaintReceiptDto,
   CouponDto,
   CustomerDetailDto,
   CustomerSummaryDto,
@@ -85,6 +88,18 @@ export class ApiClient {
 
   getProduct(slug: string) {
     return this.request<ProductDto>('GET', `/products/${encodeURIComponent(slug)}`);
+  }
+
+  createComplaint(input: ComplaintInput) {
+    return this.request<ComplaintReceiptDto>('POST', '/complaints', input);
+  }
+
+  adminListComplaints() {
+    return this.request<ComplaintDto[]>('GET', '/admin/complaints');
+  }
+
+  adminAnswerComplaint(id: string, response: string) {
+    return this.request<ComplaintDto>('PATCH', `/admin/complaints/${id}/answer`, { response });
   }
 
   // ---------- Auth ----------

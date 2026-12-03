@@ -333,3 +333,15 @@ export function useDeleteCoupon() {
     onSuccess: () => void qc.invalidateQueries({ queryKey: couponsKeys.list }),
   });
 }
+
+export function useComplaints() {
+  return useQuery({ queryKey: ['admin', 'complaints'], queryFn: () => api.adminListComplaints() });
+}
+
+export function useAnswerComplaint() {
+  const client = useQueryClient();
+  return useMutation({
+    mutationFn: ({ id, response }: { id: string; response: string }) => api.adminAnswerComplaint(id, response),
+    onSuccess: () => client.invalidateQueries({ queryKey: ['admin', 'complaints'] }),
+  });
+}

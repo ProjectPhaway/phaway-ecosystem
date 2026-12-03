@@ -3,6 +3,12 @@ import { WHATSAPP_SALES_NUMBER } from '@phaway/shared';
 export const API_URL = import.meta.env.VITE_API_URL ?? 'http://localhost:3000';
 export const SITE_URL = import.meta.env.VITE_SITE_URL ?? window.location.origin;
 
+/** Datos legales del proveedor: completar VITE_LEGAL_* en Vercel. */
+export const LEGAL = {
+  businessName: import.meta.env.VITE_LEGAL_NAME || 'Phaway',
+  ruc: import.meta.env.VITE_LEGAL_RUC || '',
+};
+
 /** Datos de contacto visibles en la web. */
 export const CONTACT = {
   whatsappDisplay: '+51 965 769 340',

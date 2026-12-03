@@ -1,5 +1,6 @@
 import type { UserRole } from '@phaway/shared';
 import {
+  BookOpen,
   ClipboardList,
   Home,
   Layers,
@@ -94,6 +95,7 @@ export const moduleTree: ModuleCategory[] = [
     id: 'administracion',
     title: 'Administracion',
     items: [
+      { label: 'Reclamaciones', path: '/admin/reclamaciones', icon: BookOpen, roles: ADMIN_ONLY },
       {
         label: 'Usuarios del panel',
         path: '/admin/usuarios',

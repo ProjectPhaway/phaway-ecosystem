@@ -304,3 +304,46 @@ export interface CustomerOrderDto {
 export interface CustomerDetailDto extends CustomerSummaryDto {
   orders: CustomerOrderDto[];
 }
+
+// ---------- Libro de Reclamaciones ----------
+
+export interface ComplaintInput {
+  type: 'reclamo' | 'queja';
+  firstName: string;
+  lastName: string;
+  documentType: string;
+  documentNumber: string;
+  phone: string;
+  email: string;
+  department: string;
+  province: string;
+  district: string;
+  address: string;
+  responseChannel: string;
+  purchaseChannel: string;
+  claimedAmount: string;
+  productDetail: string;
+  reason: string;
+  subReason: string;
+  detail: string;
+  consumerRequest: string;
+  secondLastName?: string;
+  addressReference?: string;
+  guardianName?: string;
+  orderNumber?: string;
+  isMinor: boolean;
+  acceptsPrivacy: boolean;
+}
+
+export interface ComplaintReceiptDto {
+  code: string;
+  createdAt: string;
+  dueAt: string;
+}
+
+export interface ComplaintDto extends Omit<ComplaintInput, 'acceptsPrivacy'>, ComplaintReceiptDto {
+  id: string;
+  number: number;
+  response: string | null;
+  answeredAt: string | null;
+}

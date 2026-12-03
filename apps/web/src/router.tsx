@@ -29,6 +29,8 @@ const UsersPage = lazy(() => import('./admin/UsersPage').then((m) => ({ default:
 const CustomersPage = lazy(() => import('./admin/CustomersPage').then((m) => ({ default: m.CustomersPage })));
 const CouponsPage = lazy(() => import('./admin/CouponsPage').then((m) => ({ default: m.CouponsPage })));
 
+const ComplaintsAdminPage = lazy(() => import('./admin/ComplaintsAdminPage').then((m) => ({ default: m.ComplaintsAdminPage })));
+
 // El fallback de Suspense se define en main.tsx alrededor del RouterProvider.
 export const router = createBrowserRouter([
   {
@@ -71,6 +73,7 @@ export const router = createBrowserRouter([
       { path: 'ventas/nuevo', element: <NewOrderPage /> },
       { path: 'ventas/:id', element: <OrderDetailPage /> },
       { path: 'cupones', element: <CouponsPage /> },
+      { path: 'reclamaciones', element: <ComplaintsAdminPage /> },
       { path: 'clientes', element: <CustomersPage /> },
       { path: 'usuarios', element: <UsersPage /> },
       { path: 'perfil', element: <PerfilPage /> },

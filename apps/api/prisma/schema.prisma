@@ -183,3 +183,44 @@ model UserInvitation {
   @@index([email])
   @@index([expiresAt])
 }
+
+enum ComplaintType {
+  reclamo
+  queja
+}
+
+/// Hoja del Libro de Reclamaciones virtual.
+model Complaint {
+  id               String        @id @default(cuid())
+  number           Int           @unique @default(autoincrement())
+  type             ComplaintType
+  firstName        String
+  lastName         String
+  secondLastName   String?
+  documentType     String
+  documentNumber   String
+  phone            String
+  email            String
+  department       String
+  province         String
+  district         String
+  address          String
+  addressReference String?
+  responseChannel  String
+  isMinor          Boolean       @default(false)
+  guardianName     String?
+  purchaseChannel  String
+  orderNumber      String?
+  claimedAmount    Decimal       @db.Decimal(10, 2)
+  productDetail    String
+  reason           String
+  subReason        String
+  detail           String
+  consumerRequest  String
+  dueAt            DateTime
+  response         String?
+  answeredAt       DateTime?
+  createdAt        DateTime      @default(now())
+
+  @@index([answeredAt, dueAt])
+}

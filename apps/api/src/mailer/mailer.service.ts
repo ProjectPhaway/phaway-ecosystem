@@ -6,6 +6,7 @@ import {
   WHATSAPP_SALES_NUMBER,
   buildWhatsAppUrl,
 } from '@phaway/shared';
+import { ComplaintReceipt, type ComplaintReceiptProps } from './templates/ComplaintReceipt';
 import { PasswordChanged, type PasswordChangedProps } from './templates/PasswordChanged';
 import { PasswordReset, type PasswordResetProps } from './templates/PasswordReset';
 import { UserInvitation, type UserInvitationProps } from './templates/UserInvitation';
@@ -118,6 +119,11 @@ export class MailerService {
       subject: `Te invitaron al panel de Phaway`,
       html,
     });
+  }
+
+  async sendComplaint({ to, ...props }: ComplaintReceiptProps & { to: string }): Promise<void> {
+    const html = await render(ComplaintReceipt(props));
+    await this.send({ to, subject: `Libro de Reclamaciones ${props.code} · Phaway`, html });
   }
 
   /** Util para verificar la integracion con Resend desde Swagger. */
