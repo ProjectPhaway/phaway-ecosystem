@@ -11,6 +11,7 @@ import { AppModule } from './app.module';
 import { UPLOADS_DIR } from './uploads/uploads.service';
 
 async function bootstrap() {
+  console.log('[boot] iniciando la API');
   const app = await NestFactory.create<NestExpressApplication>(AppModule);
   const config = app.get(ConfigService);
   const isProd = config.get<string>('NODE_ENV') === 'production';
@@ -111,6 +112,12 @@ async function bootstrap() {
     });
   }
 
-  await app.listen(config.get<number>('PORT', 3000));
+  const port = config.get<number>('PORT', 3000);
+  // Render exige escuchar en 0.0.0.0 para detectar el puerto.
+  await app.listen(port, '0.0.0.0');
+  console.log(`[boot] API escuchando en el puerto ${port}`);
 }
-void bootstrap();
+bootstrap().catch((e: unknown) => {
+  console.error('[boot] la API no pudo arrancar', e);
+  process.exit(1);
+});
