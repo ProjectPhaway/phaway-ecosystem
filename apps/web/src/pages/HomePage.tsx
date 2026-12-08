@@ -68,8 +68,9 @@ function Hero() {
           deporte.
         </h1>
         <p className="mt-8 max-w-md text-lg leading-relaxed text-graphite">
-          Uniformes sublimados con el nombre y número de cada jugador, y prendas listas para
-          entrenar. Envíos a todo el Perú.
+          Diseñamos y confeccionamos indumentaria deportiva personalizada para clubes, academias, empresas e instituciones. 
+          Personaliza cada detalle y lleva la identidad de tu equipo a la cancha. 
+          Envíos a todo el Perú.
         </p>
         <div className="mt-9 flex flex-wrap gap-3">
           <Link to="/catalogo" className="btn btn-solid">
