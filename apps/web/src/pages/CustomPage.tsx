@@ -1,5 +1,7 @@
 import { buildWhatsAppUrl } from '@phaway/shared';
 import { ProductGrid } from '../components/ProductGrid';
+import { FABRICS } from '../config';
+import { formatPrice } from '../lib/product-view';
 import { useProducts } from '../lib/queries';
 
 const QUOTE_MESSAGE = 'Hola Phaway, quiero cotizar uniformes personalizados para mi equipo.';
@@ -28,6 +30,47 @@ function CustomModels() {
       <p className="mt-3 text-graphite">Pedido mínimo: 10 unidades.</p>
       <div className="mt-8">
         <ProductGrid products={data} />
+      </div>
+    </section>
+  );
+}
+
+function Fabrics() {
+  return (
+    <section className="border-y border-line bg-cloud" aria-labelledby="fabrics-title">
+      <div className="mx-auto max-w-[90rem] px-4 py-16 sm:px-8">
+        <h2 id="fabrics-title" className="display text-4xl md:text-5xl">Elige tu tela</h2>
+        <p className="mt-3 max-w-xl text-graphite">
+          Tres telas, tres precios. Elige con cuál quieres tu uniforme y te enviamos la cotización.
+          Pedido mínimo: 10 unidades.
+        </p>
+        <ul className="mt-8 grid gap-4 md:grid-cols-3">
+          {FABRICS.map((f, i) => (
+            <li key={f.name} className={`flex flex-col border bg-paper p-6 ${i === FABRICS.length - 1 ? 'border-ink' : 'border-line'}`}>
+              <h3 className="text-2xl font-bold">Tela {f.name}</h3>
+              <p className="mt-2 text-lg tabular-nums">
+                {f.price ? (
+                  <>
+                    <span className="text-sm text-graphite">Desde </span>
+                    <strong>{formatPrice(f.price)}</strong>
+                    <span className="text-sm text-graphite"> por prenda</span>
+                  </>
+                ) : (
+                  <span className="text-graphite">Precio a cotizar</span>
+                )}
+              </p>
+              <a
+                href={buildWhatsAppUrl(`Hola Phaway, quiero cotizar uniformes personalizados en Tela ${f.name} para mi equipo.`)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn btn-whatsapp mt-6"
+              >
+                Cotizar con Tela {f.name}
+              </a>
+            </li>
+          ))}
+        </ul>
+        <p className="mt-4 text-sm text-graphite">¿Quieres tocarlas antes de elegir? Visítanos en tienda.</p>
       </div>
     </section>
   );
@@ -66,6 +109,8 @@ export function CustomPage() {
           ))}
         </ul>
       </section>
+
+      <Fabrics />
 
       <CustomModels />
 

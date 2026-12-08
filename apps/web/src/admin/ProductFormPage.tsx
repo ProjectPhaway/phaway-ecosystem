@@ -5,6 +5,7 @@ import { Controller, useFieldArray, useForm } from 'react-hook-form';
 import { Link, useNavigate, useParams } from 'react-router';
 import { z } from 'zod';
 import { ErrorNotice } from '../components/States';
+import { FABRICS } from '../config';
 import { api } from '../lib/api-client';
 import { imageCompressor } from '../lib/image-compressor';
 import { useAdminProduct, useCategories, useSaveProduct } from '../lib/queries';
@@ -256,7 +257,12 @@ function ProductForm({ id, initial, slug }: { id?: string; initial: FormValues; 
 
           <div className="grid gap-5 sm:grid-cols-2">
             <Field label="Tela" hint="Opcional" error={errors.fabric?.message}>
-              <input className="field" placeholder="Slim fit" {...register('fabric')} />
+              <input className="field" list="fabric-options" placeholder="Slim Fit" {...register('fabric')} />
+              <datalist id="fabric-options">
+                {FABRICS.map((f) => (
+                  <option key={f.name} value={`Tela ${f.name}`} />
+                ))}
+              </datalist>
             </Field>
             <Field label="Cuello" hint="Opcional" error={errors.collar?.message}>
               <input className="field" placeholder="Cuello V" {...register('collar')} />

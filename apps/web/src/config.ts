@@ -41,6 +41,13 @@ export const SOCIAL = {
 } as const;
 
 /** Agencias con las que se despacha. */
+/** Telas para uniformes personalizados. price: "35.00" o null mientras Phaway no lo confirme. */
+export const FABRICS: { name: string; price: string | null }[] = [
+  { name: 'Slim Fit', price: null },
+  { name: 'Phaway', price: null },
+  { name: 'Premium', price: null },
+];
+
 export const SHIPPING_PARTNERS = [
   { name: 'Shalom', note: 'Agencias en todo el país' },
   { name: 'Olva Courier', note: 'Entrega a domicilio' },
