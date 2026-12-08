@@ -8,6 +8,9 @@ import { ApiError } from '../lib/api-client';
 import { formatPrice, ProductView } from '../lib/product-view';
 import { useProduct } from '../lib/queries';
 
+const GUIDE_BUTTON =
+  'inline-flex min-h-10 items-center gap-2 border border-spark px-3 text-sm font-semibold text-spark transition-colors hover:bg-spark hover:text-paper sm:ml-4';
+
 export function ProductPage() {
   const { slug = '' } = useParams();
   const query = useProduct(slug);
@@ -115,7 +118,7 @@ function ProductDetail({ view }: { view: ProductView }) {
             {product.category.name}
           </Link>
         </nav>
-        <h1 className="display mt-3 text-[clamp(2.5rem,5vw,4.5rem)]">{product.name}</h1>
+        <h1 className="display mt-3 text-[clamp(2rem,5vw,4.5rem)] [overflow-wrap:anywhere]">{product.name}</h1>
         <div className="mt-5 flex items-center gap-3">
           <p className="text-3xl font-bold tabular-nums">
             {view.isCustom && <span className="text-base font-normal text-graphite">Desde </span>}
@@ -140,7 +143,7 @@ function ProductDetail({ view }: { view: ProductView }) {
         {(product.referenceSize || view.isCustom) && (
           <div className="mt-6 flex flex-wrap items-center justify-between gap-3 text-sm">
             {product.referenceSize && <p>Talla de la foto: <strong>{product.referenceSize}</strong></p>}
-            {view.isCustom && <SizeGuideLink url={product.sizeGuideUrl} className="link-spark font-semibold" />}
+            {view.isCustom && <SizeGuideLink url={product.sizeGuideUrl} className={GUIDE_BUTTON} />}
           </div>
         )}
 
@@ -172,11 +175,8 @@ function ProductDetail({ view }: { view: ProductView }) {
             </fieldset>
 
             <fieldset className="mt-6">
-              <div className="flex items-baseline justify-between">
-                <legend className="font-semibold">Talla</legend>
-                <SizeGuideLink url={product.sizeGuideUrl} className="link-spark text-sm font-semibold" />
-              </div>
-              <div className="mt-3 flex flex-wrap gap-2">
+              <legend className="font-semibold">Talla</legend>
+              <div className="mt-3 flex flex-wrap items-center gap-2">
                 {view.sizes.map((s) => {
                   const stock = view.stockFor(s, color);
                   return (
@@ -192,6 +192,7 @@ function ProductDetail({ view }: { view: ProductView }) {
                     </button>
                   );
                 })}
+                <SizeGuideLink url={product.sizeGuideUrl} className={GUIDE_BUTTON} />
               </div>
             </fieldset>
 

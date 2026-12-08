@@ -1,3 +1,4 @@
+import { Ruler } from 'lucide-react';
 import { useEffect, useId, useRef, useState } from 'react';
 import { useSizeGuide } from '../lib/queries';
 
@@ -16,6 +17,7 @@ export function SizeGuideLink({ className = '', url }: { className?: string; url
   return (
     <>
       <button type="button" onClick={() => setOpen(true)} className={className}>
+        <Ruler aria-hidden="true" className="size-4" />
         Guía de tallas
       </button>
       <SizeGuideDialog open={open} onClose={() => setOpen(false)} src={src} />
@@ -42,7 +44,7 @@ function SizeGuideDialog({ open, onClose, src }: { open: boolean; onClose: () =>
       onClick={(e) => {
         if (e.target === ref.current) onClose();
       }}
-      className="w-[min(92vw,56rem)] max-w-full bg-paper p-0 backdrop:bg-ink/60 backdrop:backdrop-blur-sm"
+      className="m-auto w-[min(92vw,56rem)] max-w-full bg-paper p-0 backdrop:bg-ink/60 backdrop:backdrop-blur-sm"
     >
       <header className="flex items-center justify-between gap-4 border-b border-line px-5 py-4">
         <h2 id={titleId} className="text-xl font-bold">Guía de tallas</h2>

@@ -175,7 +175,7 @@ function Footer() {
 
         <FooterCol title="Ayuda">
           <Link to="/contacto">Envíos y pagos</Link>
-          <SizeGuideLink className="text-left hover:underline" />
+          <SizeGuideLink className="inline-flex items-center gap-1.5 text-left hover:underline" />
           <Link to="/libro-de-reclamaciones" className="mt-1 block w-36 bg-paper p-1.5">
             <img src="/brand/libro-reclamaciones.svg" alt="Libro de Reclamaciones" className="w-full" />
           </Link>
