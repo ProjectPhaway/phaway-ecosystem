@@ -1,5 +1,10 @@
 import { PutObjectCommand, S3Client } from '@aws-sdk/client-s3';
-import { BadRequestException, Injectable } from '@nestjs/common';
+import {
+  BadGatewayException,
+  BadRequestException,
+  Injectable,
+  Logger,
+} from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { randomUUID } from 'node:crypto';
 import { mkdir, writeFile } from 'node:fs/promises';
@@ -22,6 +27,8 @@ export const UPLOADS_DIR = join(process.cwd(), 'uploads');
  */
 @Injectable()
 export class UploadsService {
+  private readonly log = new Logger(UploadsService.name);
+
   constructor(private readonly config: ConfigService) {}
 
   async saveImage(file: Express.Multer.File): Promise<string> {
@@ -33,15 +40,25 @@ export class UploadsService {
 
     const r2 = this.r2();
     if (r2) {
-      await r2.client.send(
-        new PutObjectCommand({
-          Bucket: r2.bucket,
-          Key: name,
-          Body: file.buffer,
-          ContentType: file.mimetype,
-          CacheControl: 'public, max-age=31536000, immutable',
-        }),
-      );
+      try {
+        await r2.client.send(
+          new PutObjectCommand({
+            Bucket: r2.bucket,
+            Key: name,
+            Body: file.buffer,
+            ContentType: file.mimetype,
+            CacheControl: 'public, max-age=31536000, immutable',
+          }),
+        );
+      } catch (e) {
+        const err = e as { name?: string; message?: string; $metadata?: { httpStatusCode?: number } };
+        this.log.error(
+          `R2 rechazo la subida: ${err.name ?? 'Error'} (${err.$metadata?.httpStatusCode ?? 's/c'}) ${err.message ?? ''}`,
+        );
+        throw new BadGatewayException(
+          'No se pudo guardar la imagen en el almacenamiento. Revisa la configuracion de R2.',
+        );
+      }
       return `${r2.publicUrl}/${name}`;
     }
 
@@ -60,11 +77,13 @@ export class UploadsService {
   /** Cliente R2 si estan todas las variables R2_*; null => se usa disco local. */
   private r2() {
     if (this.r2Cache !== undefined) return this.r2Cache;
-    const accountId = this.config.get<string>('R2_ACCOUNT_ID');
-    const accessKeyId = this.config.get<string>('R2_ACCESS_KEY_ID');
-    const secretAccessKey = this.config.get<string>('R2_SECRET_ACCESS_KEY');
-    const bucket = this.config.get<string>('R2_BUCKET');
-    const publicUrl = this.config.get<string>('R2_PUBLIC_URL');
+    // Valores pegados en paneles suelen traer espacios o saltos de linea al final.
+    const env = (key: string) => this.config.get<string>(key)?.trim().replace(/^"|"$/g, '');
+    const accountId = env('R2_ACCOUNT_ID');
+    const accessKeyId = env('R2_ACCESS_KEY_ID');
+    const secretAccessKey = env('R2_SECRET_ACCESS_KEY');
+    const bucket = env('R2_BUCKET');
+    const publicUrl = env('R2_PUBLIC_URL');
     this.r2Cache =
       accountId && accessKeyId && secretAccessKey && bucket && publicUrl
         ? {
@@ -72,6 +91,9 @@ export class UploadsService {
               region: 'auto',
               endpoint: `https://${accountId}.r2.cloudflarestorage.com`,
               credentials: { accessKeyId, secretAccessKey },
+              // R2 no acepta todos los checksums que el SDK agrega por defecto.
+              requestChecksumCalculation: 'WHEN_REQUIRED',
+              responseChecksumValidation: 'WHEN_REQUIRED',
             }),
             bucket,
             publicUrl: publicUrl.replace(/\/$/, ''),
