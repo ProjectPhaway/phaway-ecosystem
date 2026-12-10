@@ -347,3 +347,9 @@ export interface ComplaintDto extends Omit<ComplaintInput, 'acceptsPrivacy'>, Co
   response: string | null;
   answeredAt: string | null;
 }
+
+export interface TeamDto {
+  id: string;
+  name: string;
+  logoUrl: string;
+}

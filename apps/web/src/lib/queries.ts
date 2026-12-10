@@ -345,3 +345,23 @@ export function useAnswerComplaint() {
     onSuccess: () => client.invalidateQueries({ queryKey: ['admin', 'complaints'] }),
   });
 }
+
+export function useTeams() {
+  return useQuery({ queryKey: ['teams'], queryFn: () => api.getTeams() });
+}
+
+export function useCreateTeam() {
+  const client = useQueryClient();
+  return useMutation({
+    mutationFn: ({ name, logoUrl }: { name: string; logoUrl: string }) => api.adminCreateTeam(name, logoUrl),
+    onSuccess: () => client.invalidateQueries({ queryKey: ['teams'] }),
+  });
+}
+
+export function useDeleteTeam() {
+  const client = useQueryClient();
+  return useMutation({
+    mutationFn: (id: string) => api.adminDeleteTeam(id),
+    onSuccess: () => client.invalidateQueries({ queryKey: ['teams'] }),
+  });
+}

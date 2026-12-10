@@ -99,7 +99,7 @@ export function ComplaintsPage() {
       <h1 className="mt-6 text-3xl font-bold">Libro de Reclamaciones</h1>
       <p className="mt-3 text-sm text-graphite">
         {LEGAL.businessName}
-        {LEGAL.ruc && ` · RUC ${LEGAL.ruc}`} · {STORE.address}
+        {LEGAL.ruc && ` · RUC ${LEGAL.ruc}`} · {LEGAL.address || STORE.address}
       </p>
 
       {receipt ? (

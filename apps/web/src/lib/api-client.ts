@@ -21,6 +21,7 @@ import type {
   RevenueByCategoryRow,
   SessionUser,
   SizeGuide,
+  TeamDto,
   TopProductRow,
   UserRole,
 } from '@phaway/shared';
@@ -100,6 +101,18 @@ export class ApiClient {
 
   adminAnswerComplaint(id: string, response: string) {
     return this.request<ComplaintDto>('PATCH', `/admin/complaints/${id}/answer`, { response });
+  }
+
+  getTeams() {
+    return this.request<TeamDto[]>('GET', '/teams');
+  }
+
+  adminCreateTeam(name: string, logoUrl: string) {
+    return this.request<TeamDto>('POST', '/admin/teams', { name, logoUrl });
+  }
+
+  adminDeleteTeam(id: string) {
+    return this.request<{ deleted: boolean }>('DELETE', `/admin/teams/${id}`);
   }
 
   // ---------- Auth ----------

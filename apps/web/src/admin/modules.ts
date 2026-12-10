@@ -10,6 +10,7 @@ import {
   Percent,
   Ruler,
   Shield,
+  Trophy,
   UserCircle,
   Users,
 } from 'lucide-react';
@@ -62,6 +63,7 @@ export const moduleTree: ModuleCategory[] = [
         roles: CATALOG,
         stubNote: 'Edicion de categorias. Modulo planificado para la Fase 1 extendida.',
       },
+      { label: 'Equipos', path: '/admin/equipos', icon: Trophy, roles: CATALOG },
       {
         label: 'Guia de tallas',
         path: '/admin/guia-tallas',

@@ -5,6 +5,8 @@
  * Si `SENTRY_DSN` no esta configurada, no hace nada (silencio total en dev).
  * En produccion se activa automaticamente con la variable.
  */
+// Primer mensaje del proceso: si aparece en Render, el arranque esta cargando modulos.
+console.log('[boot] cargando modulos');
 import * as Sentry from '@sentry/nestjs';
 
 const dsn = process.env.SENTRY_DSN;

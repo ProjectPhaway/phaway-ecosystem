@@ -7,6 +7,7 @@ export const SITE_URL = import.meta.env.VITE_SITE_URL ?? window.location.origin;
 export const LEGAL = {
   businessName: import.meta.env.VITE_LEGAL_NAME || 'Phaway',
   ruc: import.meta.env.VITE_LEGAL_RUC || '',
+  address: import.meta.env.VITE_LEGAL_ADDRESS || '',
 };
 
 /** Datos de contacto visibles en la web. */

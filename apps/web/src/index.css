@@ -246,3 +246,29 @@
     animation: none;
   }
 }
+
+/* Cinta de insignias: dos copias seguidas que avanzan media pista. */
+.teams-track {
+  display: flex;
+  width: max-content;
+  animation: teams-scroll linear infinite;
+}
+.teams-marquee:hover .teams-track {
+  animation-play-state: paused;
+}
+@keyframes teams-scroll {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .teams-marquee {
+    overflow-x: auto;
+  }
+  .teams-track {
+    animation: none;
+  }
+  .teams-track > [aria-hidden='true'] {
+    display: none;
+  }
+}

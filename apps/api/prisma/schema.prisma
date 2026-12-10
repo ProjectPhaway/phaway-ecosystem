@@ -224,3 +224,18 @@ model Complaint {
 
   @@index([answeredAt, dueAt])
 }
+
+/// Ajustes globales (clave/valor). En BD porque el disco de Render no persiste.
+model Setting {
+  key       String   @id
+  value     String
+  updatedAt DateTime @updatedAt
+}
+
+/// Equipo representado por Phaway (insignia en la portada).
+model Team {
+  id        String   @id @default(cuid())
+  name      String
+  logoUrl   String
+  createdAt DateTime @default(now())
+}

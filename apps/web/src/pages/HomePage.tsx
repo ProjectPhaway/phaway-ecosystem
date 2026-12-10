@@ -17,6 +17,7 @@ import {
 import { CategoryTile } from '../components/CategoryTile';
 import { ProductCard } from '../components/ProductCard';
 import { ScrollIntro } from '../components/ScrollIntro';
+import { TeamsStrip } from '../components/TeamsStrip';
 import { CONTACT, SHIPPING_PARTNERS, SOCIAL, STORE } from '../config';
 import { useCategories, useProducts } from '../lib/queries';
 
@@ -29,6 +30,7 @@ export function HomePage() {
       <Hero />
       <SaleStrip />
       <Categories />
+      <TeamsStrip />
       <CustomTeaser />
       <StoreSection />
       <ShippingSection />

@@ -15,6 +15,7 @@ import { MailerModule } from './mailer/mailer.module';
 import { OrdersModule } from './orders/orders.module';
 import { PrismaModule } from './prisma/prisma.module';
 import { SettingsModule } from './settings/settings.module';
+import { TeamsModule } from './teams/teams.module';
 import { UploadsModule } from './uploads/uploads.module';
 import { UsersModule } from './users/users.module';
 
@@ -37,6 +38,7 @@ import { UsersModule } from './users/users.module';
     UploadsModule,
     OrdersModule,
     SettingsModule,
+    TeamsModule,
     UsersModule,
   ],
   controllers: [HealthController],
