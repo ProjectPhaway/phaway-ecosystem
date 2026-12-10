@@ -40,7 +40,7 @@ function Item({ complaint: c }: { complaint: ComplaintDto }) {
     ['Documento', `${c.documentType} ${c.documentNumber}`],
     ['Contacto', `${c.phone} · ${c.email}`],
     ['Dirección', [c.address, c.district, c.province, c.department, c.addressReference].filter(Boolean).join(', ')],
-    ['Respuesta por', c.responseChannel === 'correo' ? 'Correo' : `WhatsApp al ${c.phone}`],
+    ['Respuesta por', 'Correo'],
     ['Apoderado', c.guardianName],
     ['Compra', [c.purchaseChannel, c.orderNumber, `S/ ${Number(c.claimedAmount).toFixed(2)}`].filter(Boolean).join(' · ')],
     ['Producto', c.productDetail],

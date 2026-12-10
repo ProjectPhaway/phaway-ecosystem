@@ -10,6 +10,7 @@ import { api } from '../lib/api-client';
 import { imageCompressor } from '../lib/image-compressor';
 import { useAdminProduct, useCategories, useSaveProduct } from '../lib/queries';
 import { ImageUploader } from './ImageUploader';
+import { ImageDrop } from './ui/ImageDrop';
 
 const MONEY = /^\d{1,8}(\.\d{1,2})?$/;
 const QUICK_SIZES = ['S', 'M', 'L', 'XL'];
@@ -149,6 +150,8 @@ function ProductForm({ id, initial, slug }: { id?: string; initial: FormValues; 
   const variants = useFieldArray({ control, name: 'variants' });
   const isCustom = watch('saleMode') === 'custom';
   const sizeGuideUrl = watch('sizeGuideUrl');
+  // Conserva una tela escrita antes de que existiera el desplegable.
+  const fabricOptions = [...new Set([...FABRICS.map((f) => `Tela ${f.name}`), ...(initial.fabric ? [initial.fabric] : [])])];
   const [guideState, setGuideState] = useState<{ busy: boolean; error?: string }>({ busy: false });
 
   const uploadGuide = async (file?: File) => {
@@ -257,12 +260,12 @@ function ProductForm({ id, initial, slug }: { id?: string; initial: FormValues; 
 
           <div className="grid gap-5 sm:grid-cols-2">
             <Field label="Tela" hint="Opcional" error={errors.fabric?.message}>
-              <input className="field" list="fabric-options" placeholder="Slim Fit" {...register('fabric')} />
-              <datalist id="fabric-options">
-                {FABRICS.map((f) => (
-                  <option key={f.name} value={`Tela ${f.name}`} />
+              <select className="field" {...register('fabric')}>
+                <option value="">Elige…</option>
+                {fabricOptions.map((name) => (
+                  <option key={name} value={name}>{name}</option>
                 ))}
-              </datalist>
+              </select>
             </Field>
             <Field label="Cuello" hint="Opcional" error={errors.collar?.message}>
               <input className="field" placeholder="Cuello V" {...register('collar')} />
@@ -283,15 +286,11 @@ function ProductForm({ id, initial, slug }: { id?: string; initial: FormValues; 
           <div>
             <p className="text-sm font-semibold">Guía de tallas de este modelo</p>
             <p className="text-sm text-graphite">Si no subes una, se muestra la guía general.</p>
-            <div className="mt-2 flex flex-wrap items-center gap-3">
-              {sizeGuideUrl && <img src={sizeGuideUrl} alt="Guía de tallas subida" className="h-20 border border-line" />}
-              <label className="btn btn-outline cursor-pointer">
-                {guideState.busy ? 'Subiendo…' : sizeGuideUrl ? 'Cambiar guía' : 'Subir guía'}
-                <input type="file" accept="image/jpeg,image/png,image/webp" className="sr-only" disabled={guideState.busy} onChange={(e) => uploadGuide(e.target.files?.[0])} />
-              </label>
+            <div className="mt-2">
+              <ImageDrop onFile={uploadGuide} preview={sizeGuideUrl || null} busy={guideState.busy} />
               {sizeGuideUrl && (
-                <button type="button" className="text-sm font-semibold text-alert hover:underline" onClick={() => setValue('sizeGuideUrl', '', { shouldDirty: true })}>
-                  Quitar
+                <button type="button" className="mt-2 text-sm font-semibold text-alert hover:underline" onClick={() => setValue('sizeGuideUrl', '', { shouldDirty: true })}>
+                  Quitar guía
                 </button>
               )}
             </div>

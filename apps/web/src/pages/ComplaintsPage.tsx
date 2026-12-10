@@ -23,7 +23,6 @@ const schema = z
     district: req(60),
     address: req(200),
     addressReference: opt(200),
-    responseChannel: z.enum(['correo', 'whatsapp']),
     isMinor: z.enum(['no', 'si']),
     guardianName: opt(160).optional(),
     purchaseChannel: req(80),
@@ -54,7 +53,7 @@ export function ComplaintsPage() {
   } = useForm<FormValues>({
     resolver: zodResolver(schema),
     shouldUnregister: true,
-    defaultValues: { documentType: 'DNI', responseChannel: 'correo', isMinor: 'no', type: 'reclamo', acceptsPrivacy: false },
+    defaultValues: { documentType: 'DNI', isMinor: 'no', type: 'reclamo', acceptsPrivacy: false },
   });
 
   const onSubmit = handleSubmit(async ({ isMinor, guardianName, ...values }) => {
@@ -63,6 +62,7 @@ export function ComplaintsPage() {
       setReceipt(
         await api.createComplaint({
           ...values,
+          responseChannel: 'correo',
           isMinor: isMinor === 'si',
           ...(isMinor === 'si' && { guardianName }),
         }),
@@ -122,8 +122,7 @@ export function ComplaintsPage() {
             {select('documentType', 'Tipo de documento *', [['DNI', 'DNI'], ['CE', 'CE'], ['Pasaporte', 'Pasaporte'], ['Otros', 'Otros']])}
             {input('documentNumber', 'Número de documento *')}
             {input('phone', 'Celular *', { type: 'tel', autoComplete: 'tel' })}
-            {input('email', 'Correo electrónico *', { type: 'email', autoComplete: 'email' })}
-            {select('responseChannel', '¿Cómo quieres la respuesta? *', [['correo', 'Correo electrónico'], ['whatsapp', 'WhatsApp']])}
+            {input('email', 'Correo electrónico * (aquí te responderemos)', { type: 'email', autoComplete: 'email' })}
             {input('department', 'Departamento *')}
             {input('province', 'Provincia *')}
             {input('district', 'Distrito *')}
@@ -160,11 +159,7 @@ export function ComplaintsPage() {
               </span>
             </label>
             {errors.acceptsPrivacy && <p className="text-alert">{errors.acceptsPrivacy.message}</p>}
-            <p>
-              Presentar un reclamo no impide acudir a otras vías de solución de controversias ni es
-              requisito previo para denunciar ante INDECOPI. El proveedor responde en un plazo máximo
-              de quince (15) días hábiles.
-            </p>
+            
           </div>
 
           {error && <p role="alert" className="border-l-4 border-alert bg-alert/5 px-3 py-2 text-sm text-alert">{error}</p>}

@@ -90,8 +90,8 @@ export function SizeGuidePage() {
         </p>
         <h1 className="mt-1 text-2xl font-bold">Guía de tallas</h1>
         <p className="mt-1 text-sm text-graphite">
-          Una sola imagen global que aparece en la ficha de todos los productos. Subí una tabla clara
-          con las medidas en centímetros por talla.
+          Guía general: aparece en los productos que no tienen una guía propia. Para una guía por
+          modelo, súbela al editar el producto.
         </p>
       </header>
 
