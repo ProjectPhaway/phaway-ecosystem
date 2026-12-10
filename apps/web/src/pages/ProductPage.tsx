@@ -52,8 +52,6 @@ function ProductDetail({ view }: { view: ProductView }) {
 
   const variant = view.variantFor(size, color);
   const price = view.priceFor(variant);
-  const canReserve = view.isCustom || (!!variant && variant.stock > 0);
-
   const quoteUrl = buildWhatsAppUrl(
     buildWhatsAppQuoteMessage({
       productName: product.name,
@@ -64,18 +62,19 @@ function ProductDetail({ view }: { view: ProductView }) {
     }),
   );
 
-  const reserveUrl = view.isCustom ? quoteUrl : variant && variant.stock > 0
-    ? buildWhatsAppUrl(
+  // Siempre se puede contactar: la talla y el color se pueden confirmar por WhatsApp.
+  const reserveUrl = view.isCustom
+    ? quoteUrl
+    : buildWhatsAppUrl(
         buildWhatsAppReservationMessage({
           productName: product.name,
           category: product.category.name,
-          size: variant.size,
-          color: variant.color,
+          size: variant?.size ?? size ?? undefined,
+          color: color ?? undefined,
           price: Number(price).toFixed(2),
           url: `${SITE_URL}/producto/${product.slug}`,
         }),
-      )
-    : undefined;
+      );
 
   const details = [
     ['Tela', product.fabric],
@@ -83,7 +82,11 @@ function ProductDetail({ view }: { view: ProductView }) {
     ['Acabado', product.finish],
   ].filter((d): d is [string, string] => !!d[1]);
 
-  const hint = !color ? 'Elige un color' : !size ? 'Elige una talla' : !canReserve ? 'Sin stock en esa combinación' : null;
+  const hint = !size
+    ? 'Puedes elegir tu talla o consultarla por WhatsApp'
+    : variant && variant.stock === 0
+      ? 'Sin stock en esa combinación, consúltanos'
+      : null;
 
   return (
     <div className="water relative mx-auto grid max-w-[90rem] gap-10 px-4 py-8 sm:px-8 lg:grid-cols-[1.15fr_1fr] lg:gap-16 lg:py-12">
@@ -211,9 +214,7 @@ function ProductDetail({ view }: { view: ProductView }) {
           href={reserveUrl}
           target="_blank"
           rel="noopener noreferrer"
-          aria-disabled={!canReserve}
-          onClick={(e) => !canReserve && e.preventDefault()}
-          className={`btn btn-whatsapp mt-4 w-full text-base ${canReserve ? '' : 'pointer-events-none opacity-40'}`}
+          className="btn btn-whatsapp mt-4 w-full text-base"
         >
           {view.isCustom ? 'Cotizar por WhatsApp' : 'Reservar por WhatsApp'}
         </a>

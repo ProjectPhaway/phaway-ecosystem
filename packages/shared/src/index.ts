@@ -154,8 +154,8 @@ export interface ProductInput {
 export interface WhatsAppReservation {
   productName: string;
   category: string;
-  size: string;
-  color: string;
+  size?: string;
+  color?: string;
   price: string;
   url: string;
 }
@@ -188,8 +188,8 @@ export function buildWhatsAppReservationMessage(r: WhatsAppReservation): string 
     '',
     `Producto: ${r.productName}`,
     `Categoria: ${r.category}`,
-    `Talla: ${r.size}`,
-    `Color: ${r.color}`,
+    `Talla: ${r.size ?? 'por confirmar'}`,
+    `Color: ${r.color ?? 'por confirmar'}`,
     `Precio: S/ ${r.price}`,
     `Link: ${r.url}`,
     '',
