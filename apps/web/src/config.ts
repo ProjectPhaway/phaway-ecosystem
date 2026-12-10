@@ -3,11 +3,11 @@ import { WHATSAPP_SALES_NUMBER } from '@phaway/shared';
 export const API_URL = import.meta.env.VITE_API_URL ?? 'http://localhost:3000';
 export const SITE_URL = import.meta.env.VITE_SITE_URL ?? window.location.origin;
 
-/** Datos legales del proveedor: completar VITE_LEGAL_* en Vercel. */
+/** Datos legales del proveedor (publicos: aparecen en el Libro de Reclamaciones). */
 export const LEGAL = {
-  businessName: import.meta.env.VITE_LEGAL_NAME || 'Phaway',
-  ruc: import.meta.env.VITE_LEGAL_RUC || '',
-  address: import.meta.env.VITE_LEGAL_ADDRESS || '',
+  businessName: "PHAWAY SPORT S.A.C.",
+  ruc: "20611609087",
+  address: "MZA. I3 LOTE. 10 URB. JESUS ALBERTO PAEZ LIMA - LIMA - SAN JUAN DE LURIGANCHO",
 };
 
 /** Datos de contacto visibles en la web. */
