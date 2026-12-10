@@ -53,7 +53,7 @@ export class CreateComplaintDto {
   @Text(200) address!: string;
   @OptionalText(200) addressReference?: string;
 
-  @IsIn(['correo', 'fisico'])
+  @IsIn(['correo', 'whatsapp'])
   responseChannel!: string;
 
   @IsBoolean()

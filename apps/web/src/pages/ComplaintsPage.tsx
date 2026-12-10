@@ -23,7 +23,7 @@ const schema = z
     district: req(60),
     address: req(200),
     addressReference: opt(200),
-    responseChannel: z.enum(['correo', 'fisico']),
+    responseChannel: z.enum(['correo', 'whatsapp']),
     isMinor: z.enum(['no', 'si']),
     guardianName: opt(160).optional(),
     purchaseChannel: req(80),
@@ -123,7 +123,7 @@ export function ComplaintsPage() {
             {input('documentNumber', 'Número de documento *')}
             {input('phone', 'Celular *', { type: 'tel', autoComplete: 'tel' })}
             {input('email', 'Correo electrónico *', { type: 'email', autoComplete: 'email' })}
-            {select('responseChannel', '¿Cómo quieres la respuesta? *', [['correo', 'Correo electrónico'], ['fisico', 'Físico']])}
+            {select('responseChannel', '¿Cómo quieres la respuesta? *', [['correo', 'Correo electrónico'], ['whatsapp', 'WhatsApp']])}
             {input('department', 'Departamento *')}
             {input('province', 'Provincia *')}
             {input('district', 'Distrito *')}
