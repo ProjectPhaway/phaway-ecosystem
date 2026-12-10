@@ -22,6 +22,7 @@ import type {
   SessionUser,
   SizeGuide,
   TeamDto,
+  TeamInput,
   TopProductRow,
   UserRole,
 } from '@phaway/shared';
@@ -107,8 +108,16 @@ export class ApiClient {
     return this.request<TeamDto[]>('GET', '/teams');
   }
 
-  adminCreateTeam(name: string, logoUrl: string) {
-    return this.request<TeamDto>('POST', '/admin/teams', { name, logoUrl });
+  adminSaveTeam(input: TeamInput, id?: string) {
+    return this.request<TeamDto>(id ? 'PATCH' : 'POST', id ? `/admin/teams/${id}` : '/admin/teams', input);
+  }
+
+  getCoverage() {
+    return this.request<{ departments: string[] }>('GET', '/teams/coverage');
+  }
+
+  adminSetCoverage(departments: string[]) {
+    return this.request<{ departments: string[] }>('PUT', '/admin/teams/coverage', { departments });
   }
 
   adminDeleteTeam(id: string) {

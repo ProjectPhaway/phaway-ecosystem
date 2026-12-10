@@ -235,7 +235,10 @@ model Setting {
 /// Equipo representado por Phaway (insignia en la portada).
 model Team {
   id        String   @id @default(cuid())
-  name      String
-  logoUrl   String
+  name       String
+  logoUrl    String?
+  photoUrl   String?
+  city       String?
+  department String?
   createdAt DateTime @default(now())
 }

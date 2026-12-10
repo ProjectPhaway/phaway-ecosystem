@@ -1,3 +1,4 @@
+import type { TeamInput } from '@phaway/shared';
 import type { OrderInput, OrderStatus, ProductInput, UserRole } from '@phaway/shared';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useSyncExternalStore } from 'react';
@@ -350,11 +351,23 @@ export function useTeams() {
   return useQuery({ queryKey: ['teams'], queryFn: () => api.getTeams() });
 }
 
-export function useCreateTeam() {
+export function useSaveTeam(id?: string) {
   const client = useQueryClient();
   return useMutation({
-    mutationFn: ({ name, logoUrl }: { name: string; logoUrl: string }) => api.adminCreateTeam(name, logoUrl),
+    mutationFn: (input: TeamInput) => api.adminSaveTeam(input, id),
     onSuccess: () => client.invalidateQueries({ queryKey: ['teams'] }),
+  });
+}
+
+export function useCoverage() {
+  return useQuery({ queryKey: ['coverage'], queryFn: () => api.getCoverage() });
+}
+
+export function useSaveCoverage() {
+  const client = useQueryClient();
+  return useMutation({
+    mutationFn: (departments: string[]) => api.adminSetCoverage(departments),
+    onSuccess: () => client.invalidateQueries({ queryKey: ['coverage'] }),
   });
 }
 

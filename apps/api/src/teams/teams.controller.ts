@@ -1,8 +1,8 @@
-import { Body, Controller, Delete, Get, Param, Post, UseGuards } from '@nestjs/common';
+import { Body, Controller, Delete, Get, Param, Patch, Post, Put, UseGuards } from '@nestjs/common';
 import { ApiTags } from '@nestjs/swagger';
 import { JwtAuthGuard } from '../auth/jwt-auth.guard';
 import { Roles, RolesGuard } from '../auth/roles.guard';
-import { CreateTeamDto } from './dto/team.dto';
+import { CoverageDto, TeamDto } from './dto/team.dto';
 import { TeamsService } from './teams.service';
 
 @ApiTags('equipos')
@@ -14,6 +14,11 @@ export class TeamsController {
   list() {
     return this.teams.list();
   }
+
+  @Get('coverage')
+  coverage() {
+    return this.teams.getCoverage();
+  }
 }
 
 @ApiTags('equipos')
@@ -24,8 +29,18 @@ export class AdminTeamsController {
   constructor(private readonly teams: TeamsService) {}
 
   @Post()
-  create(@Body() dto: CreateTeamDto) {
+  create(@Body() dto: TeamDto) {
     return this.teams.create(dto);
+  }
+
+  @Put('coverage')
+  setCoverage(@Body() dto: CoverageDto) {
+    return this.teams.setCoverage(dto.departments);
+  }
+
+  @Patch(':id')
+  update(@Param('id') id: string, @Body() dto: TeamDto) {
+    return this.teams.update(id, dto);
   }
 
   @Delete(':id')
