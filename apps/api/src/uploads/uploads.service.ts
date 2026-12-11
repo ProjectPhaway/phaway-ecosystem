@@ -32,11 +32,13 @@ export class UploadsService {
   constructor(private readonly config: ConfigService) {}
 
   async saveImage(file: Express.Multer.File): Promise<string> {
-    const ext = ALLOWED_IMAGE_TYPES[file.mimetype];
-    if (!ext || !this.hasImageSignature(file.buffer, ext)) {
+    // El tipo real sale del contenido, no del nombre: fotos bajadas de Facebook o WhatsApp
+    // suelen llamarse .png siendo JPG por dentro.
+    const mime = this.detectImageType(file.buffer);
+    if (!mime) {
       throw new BadRequestException('El archivo no es una imagen valida');
     }
-    const name = `${randomUUID()}.${ext}`;
+    const name = `${randomUUID()}.${ALLOWED_IMAGE_TYPES[mime]}`;
 
     const r2 = this.r2();
     if (r2) {
@@ -46,12 +48,16 @@ export class UploadsService {
             Bucket: r2.bucket,
             Key: name,
             Body: file.buffer,
-            ContentType: file.mimetype,
+            ContentType: mime,
             CacheControl: 'public, max-age=31536000, immutable',
           }),
         );
       } catch (e) {
-        const err = e as { name?: string; message?: string; $metadata?: { httpStatusCode?: number } };
+        const err = e as {
+          name?: string;
+          message?: string;
+          $metadata?: { httpStatusCode?: number };
+        };
         this.log.error(
           `R2 rechazo la subida: ${err.name ?? 'Error'} (${err.$metadata?.httpStatusCode ?? 's/c'}) ${err.message ?? ''}`,
         );
@@ -72,13 +78,18 @@ export class UploadsService {
     return `${base.replace(/\/$/, '')}/uploads/${name}`;
   }
 
-  private r2Cache?: { client: S3Client; bucket: string; publicUrl: string } | null;
+  private r2Cache?: {
+    client: S3Client;
+    bucket: string;
+    publicUrl: string;
+  } | null;
 
   /** Cliente R2 si estan todas las variables R2_*; null => se usa disco local. */
   private r2() {
     if (this.r2Cache !== undefined) return this.r2Cache;
     // Valores pegados en paneles suelen traer espacios o saltos de linea al final.
-    const env = (key: string) => this.config.get<string>(key)?.trim().replace(/^"|"$/g, '');
+    const env = (key: string) =>
+      this.config.get<string>(key)?.trim().replace(/^"|"$/g, '');
     const accountId = env('R2_ACCOUNT_ID');
     const accessKeyId = env('R2_ACCESS_KEY_ID');
     const secretAccessKey = env('R2_SECRET_ACCESS_KEY');
@@ -102,20 +113,24 @@ export class UploadsService {
     return this.r2Cache;
   }
 
-  /** Verifica los "magic bytes": no confiar solo en el mimetype que manda el navegador. */
-  private hasImageSignature(buf: Buffer, ext: string): boolean {
-    if (buf.length < 12) return false;
-    if (ext === 'jpg')
-      return buf[0] === 0xff && buf[1] === 0xd8 && buf[2] === 0xff;
-    if (ext === 'png')
-      return buf
+  /** Tipo MIME segun los primeros bytes (firma) del archivo, no segun el nombre que manda el navegador. Null si no es JPG, PNG ni WEBP. */
+  private detectImageType(
+    buf: Buffer,
+  ): keyof typeof ALLOWED_IMAGE_TYPES | null {
+    if (buf.length < 12) return null;
+    if (buf[0] === 0xff && buf[1] === 0xd8 && buf[2] === 0xff)
+      return 'image/jpeg';
+    if (
+      buf
         .subarray(0, 8)
-        .equals(Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]));
-    if (ext === 'webp')
-      return (
-        buf.toString('ascii', 0, 4) === 'RIFF' &&
-        buf.toString('ascii', 8, 12) === 'WEBP'
-      );
-    return false;
+        .equals(Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]))
+    )
+      return 'image/png';
+    if (
+      buf.toString('ascii', 0, 4) === 'RIFF' &&
+      buf.toString('ascii', 8, 12) === 'WEBP'
+    )
+      return 'image/webp';
+    return null;
   }
 }
