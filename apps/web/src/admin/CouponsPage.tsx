@@ -5,6 +5,7 @@ import { toast } from 'sonner';
 import { ApiError } from '../lib/api-client';
 import { useCoupons, useCreateCoupon, useDeleteCoupon, useSetCouponStatus } from '../lib/queries';
 import { FormField, SelectInput, TextInput } from './ui/FormField';
+import { useConfirm } from './ui/ConfirmDialog';
 import { Modal } from './ui/Modal';
 
 export function CouponsPage() {
@@ -60,12 +61,18 @@ export function CouponsPage() {
 function CouponRow({ coupon }: { coupon: CouponDto }) {
   const setStatus = useSetCouponStatus();
   const remove = useDeleteCoupon();
+  const { confirm, confirmDialog } = useConfirm();
 
   const toggle = async () => {
     await setStatus.mutateAsync({ id: coupon.id, isActive: !coupon.isActive });
   };
   const del = async () => {
-    if (!window.confirm(`Eliminar el cupon ${coupon.code}?`)) return;
+    const ok = await confirm({
+      title: `¿Eliminar el cupón ${coupon.code}?`,
+      description: 'Los clientes ya no podrán usarlo.',
+      confirmLabel: 'Eliminar',
+    });
+    if (!ok) return;
     try {
       await remove.mutateAsync(coupon.id);
       toast.success('Cupon eliminado');
@@ -95,6 +102,7 @@ function CouponRow({ coupon }: { coupon: CouponDto }) {
             Eliminar
           </button>
         </div>
+        {confirmDialog}
       </td>
     </tr>
   );

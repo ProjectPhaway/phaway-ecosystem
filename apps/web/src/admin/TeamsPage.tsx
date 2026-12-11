@@ -5,12 +5,14 @@ import { toast } from 'sonner';
 import { api } from '../lib/api-client';
 import { imageCompressor } from '../lib/image-compressor';
 import { useCoverage, useDeleteTeam, useSaveCoverage, useSaveTeam, useTeams } from '../lib/queries';
+import { useConfirm } from './ui/ConfirmDialog';
 import { ImageDrop } from './ui/ImageDrop';
 import { Modal } from './ui/Modal';
 
 export function TeamsPage() {
   const teams = useTeams();
   const remove = useDeleteTeam();
+  const { confirm, confirmDialog } = useConfirm();
   const [editing, setEditing] = useState<TeamDto | 'new' | null>(null);
 
   return (
@@ -52,7 +54,13 @@ export function TeamsPage() {
                 <button
                   type="button"
                   className="inline-flex items-center gap-1 text-alert hover:underline"
-                  onClick={() => window.confirm(`¿Quitar ${t.name}?`) && remove.mutate(t.id, { onError: (err) => toast.error(err.message) })}
+                  onClick={async () => {
+                    const ok = await confirm({
+                      title: `¿Quitar ${t.name}?`,
+                      description: 'Dejará de aparecer en la portada. Puedes volver a agregarlo cuando quieras.',
+                    });
+                    if (ok) remove.mutate(t.id, { onError: (err) => toast.error(err.message) });
+                  }}
                 >
                   <Trash2 className="size-4" />
                   Quitar
@@ -65,6 +73,7 @@ export function TeamsPage() {
 
       <Coverage />
 
+      {confirmDialog}
       {editing && <TeamModal team={editing === 'new' ? null : editing} onClose={() => setEditing(null)} />}
     </div>
   );
@@ -176,13 +185,28 @@ function TeamModal({ team, onClose }: { team: TeamDto | null; onClose: () => voi
         <div className="grid gap-4 sm:grid-cols-2">
           <div>
             <p className="mb-1.5 text-sm font-semibold">Insignia</p>
-            <ImageDrop onFile={(f) => upload('logoUrl', f)} preview={form.logoUrl} busy={uploading === 'logoUrl'} />
+            <ImageDrop
+              onFile={(f) => upload('logoUrl', f)}
+              preview={form.logoUrl}
+              busy={uploading === 'logoUrl'}
+              onRemove={() => set({ logoUrl: null })}
+              removeLabel="Quitar insignia"
+            />
           </div>
           <div>
             <p className="mb-1.5 text-sm font-semibold">Foto del equipo</p>
-            <ImageDrop onFile={(f) => upload('photoUrl', f)} preview={form.photoUrl} busy={uploading === 'photoUrl'} />
+            <ImageDrop
+              onFile={(f) => upload('photoUrl', f)}
+              preview={form.photoUrl}
+              busy={uploading === 'photoUrl'}
+              onRemove={() => set({ photoUrl: null })}
+              removeLabel="Quitar foto"
+            />
           </div>
         </div>
+        {!form.logoUrl && !form.photoUrl && (
+          <p className="text-sm text-graphite">El equipo necesita al menos la insignia o la foto para guardarse.</p>
+        )}
         <div className="flex justify-end gap-3">
           <button type="button" className="btn btn-outline" onClick={onClose}>Cancelar</button>
           <button type="submit" className="btn btn-solid" disabled={!ready}>

@@ -287,12 +287,13 @@ function ProductForm({ id, initial, slug }: { id?: string; initial: FormValues; 
             <p className="text-sm font-semibold">Guía de tallas de este modelo</p>
             <p className="text-sm text-graphite">Si no subes una, se muestra la guía general.</p>
             <div className="mt-2">
-              <ImageDrop onFile={uploadGuide} preview={sizeGuideUrl || null} busy={guideState.busy} />
-              {sizeGuideUrl && (
-                <button type="button" className="mt-2 text-sm font-semibold text-alert hover:underline" onClick={() => setValue('sizeGuideUrl', '', { shouldDirty: true })}>
-                  Quitar guía
-                </button>
-              )}
+              <ImageDrop
+                onFile={uploadGuide}
+                preview={sizeGuideUrl || null}
+                busy={guideState.busy}
+                onRemove={() => setValue('sizeGuideUrl', '', { shouldDirty: true })}
+                removeLabel="Quitar guía"
+              />
             </div>
             {guideState.error && <p role="alert" className="mt-2 text-sm text-alert">{guideState.error}</p>}
           </div>

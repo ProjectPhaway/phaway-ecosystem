@@ -5,6 +5,7 @@ import { toast } from 'sonner';
 import { api } from '../lib/api-client';
 import { imageCompressor } from '../lib/image-compressor';
 import { useSizeGuide, useUpdateSizeGuide } from '../lib/queries';
+import { useConfirm } from './ui/ConfirmDialog';
 
 const ACCEPT = {
   'image/jpeg': ['.jpg', '.jpeg'],
@@ -36,6 +37,7 @@ export function SizeGuidePage() {
   const guide = useSizeGuide();
   const update = useUpdateSizeGuide();
   const [uploading, setUploading] = useState(false);
+  const { confirm, confirmDialog } = useConfirm();
 
   const onDrop = useCallback(
     async (files: File[]) => {
@@ -69,7 +71,11 @@ export function SizeGuidePage() {
   });
 
   const remove = async () => {
-    if (!confirm('¿Quitar la guía de tallas? Dejará de aparecer en la ficha de producto.')) return;
+    const ok = await confirm({
+      title: '¿Quitar la guía de tallas?',
+      description: 'Dejará de aparecer en la ficha de producto.',
+    });
+    if (!ok) return;
     try {
       await update.mutateAsync(null);
       toast.success('Guía de tallas quitada');
@@ -83,6 +89,7 @@ export function SizeGuidePage() {
 
   return (
     <div className="space-y-6">
+      {confirmDialog}
       <header>
         <p className="inline-flex items-center gap-2 text-sm text-graphite">
           <Ruler className="size-4" />

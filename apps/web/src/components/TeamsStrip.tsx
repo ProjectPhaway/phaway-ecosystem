@@ -2,14 +2,18 @@ import type { TeamDto } from '@phaway/shared';
 import { MapPin } from 'lucide-react';
 import { useCoverage, useTeams } from '../lib/queries';
 
-/** Con pocas insignias una cinta en movimiento se ve vacia: se muestran fijas. */
-const MARQUEE_FROM = 6;
+/** Desde cuantas insignias la cinta se mueve sola; con menos se muestran fijas y centradas. */
+const MARQUEE_FROM = 4;
+/** Insignias minimas por vuelta para cubrir pantallas anchas (~208 px cada una) sin dejar huecos. */
+const MIN_PER_LOOP = 10;
 
 export function TeamsStrip() {
   const { data } = useTeams();
   const teams = data?.filter((t) => t.logoUrl);
   if (!teams?.length) return null;
   const moving = teams.length >= MARQUEE_FROM;
+  // Con pocas insignias se repiten hasta llenar el ancho; la animacion recorre una vuelta (-50%).
+  const loop = Array.from({ length: Math.ceil(MIN_PER_LOOP / teams.length) }, () => teams).flat();
 
   return (
     <section className="overflow-hidden border-b border-line bg-paper py-16" aria-labelledby="teams-title">
@@ -18,9 +22,9 @@ export function TeamsStrip() {
       </div>
       {moving ? (
         <div className="teams-marquee mt-10">
-          <div className="teams-track" style={{ animationDuration: `${teams.length * 4}s` }}>
-            <Logos teams={teams} />
-            <Logos teams={teams} copy />
+          <div className="teams-track" style={{ animationDuration: `${loop.length * 4}s` }}>
+            <Logos teams={loop} />
+            <Logos teams={loop} copy />
           </div>
         </div>
       ) : (
@@ -33,10 +37,12 @@ export function TeamsStrip() {
 }
 
 function Logos({ teams, copy, wrap }: { teams: TeamDto[]; copy?: boolean; wrap?: boolean }) {
+  // Las repeticiones (para llenar la cinta) se ocultan a lectores de pantalla.
+  const unique = new Set(teams.map((t) => t.id)).size;
   return (
     <ul aria-hidden={copy} className={`flex items-start ${wrap ? 'flex-wrap justify-center gap-y-8' : 'teams-list shrink-0'}`}>
-      {teams.map((t) => (
-        <li key={t.id} className="flex w-40 shrink-0 flex-col items-center gap-3 px-3 text-center sm:w-52">
+      {teams.map((t, i) => (
+        <li key={`${t.id}-${i}`} aria-hidden={i >= unique || undefined} className="flex w-40 shrink-0 flex-col items-center gap-3 px-3 text-center sm:w-52">
           <img src={t.logoUrl!} alt="" loading="lazy" className="size-28 object-contain transition-transform duration-300 hover:scale-110 sm:size-36" />
           <span className="text-sm font-semibold text-graphite">{t.name}</span>
         </li>

@@ -14,6 +14,7 @@ import {
   useSetUserRole,
   useSetUserStatus,
 } from '../lib/queries';
+import { useConfirm } from './ui/ConfirmDialog';
 import { InviteUserModal } from './ui/InviteUserModal';
 
 const roleLabel: Record<UserRole, string> = {
@@ -260,6 +261,7 @@ function UserRow({ user, meId }: { user: AdminUserDto; meId: string | undefined 
 function InvitationRow({ invitation }: { invitation: PendingInvitationDto }) {
   const resend = useResendInvitation();
   const cancel = useCancelInvitation();
+  const { confirm, confirmDialog } = useConfirm();
 
   const doResend = async () => {
     try {
@@ -271,7 +273,13 @@ function InvitationRow({ invitation }: { invitation: PendingInvitationDto }) {
   };
 
   const doCancel = async () => {
-    if (!confirm('¿Cancelar esta invitacion?')) return;
+    const ok = await confirm({
+      title: '¿Cancelar esta invitación?',
+      description: `${invitation.name} ya no podrá usar el enlace que recibió por correo.`,
+      confirmLabel: 'Cancelar invitación',
+      cancelLabel: 'Volver',
+    });
+    if (!ok) return;
     try {
       await cancel.mutateAsync(invitation.id);
       toast.success('Invitacion cancelada');
@@ -311,6 +319,7 @@ function InvitationRow({ invitation }: { invitation: PendingInvitationDto }) {
           Cancelar
         </button>
       </div>
+      {confirmDialog}
     </li>
   );
 }
