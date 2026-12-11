@@ -4,7 +4,10 @@
   "installCommand": "pnpm install",
   "buildCommand": "pnpm --filter @phaway/shared build && pnpm --filter @phaway/web build",
   "outputDirectory": "apps/web/dist",
-  "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }],
+  "rewrites": [
+    { "source": "/sitemap.xml", "destination": "https://api.phawaysport.com/sitemap.xml" },
+    { "source": "/(.*)", "destination": "/index.html" }
+  ],
   "headers": [
     {
       "source": "/(.*)",

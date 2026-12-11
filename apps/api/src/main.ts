@@ -16,7 +16,7 @@ async function bootstrap() {
   const config = app.get(ConfigService);
   const isProd = config.get<string>('NODE_ENV') === 'production';
 
-  app.setGlobalPrefix('api', { exclude: ['health', 'docs', 'docs-json'] });
+  app.setGlobalPrefix('api', { exclude: ['health', 'docs', 'docs-json', 'sitemap.xml'] });
 
   // ===== Seguridad: encabezados HTTP (plan § 19.6) =====
   // Nest + Express: helmet se aplica antes de las rutas.

@@ -14,6 +14,8 @@ import { WhatsAppButton } from '../components/WhatsAppButton';
 import { CONTACT, SOCIAL, STORE } from '../config';
 import { useSession } from '../lib/queries';
 
+const CANONICAL_ORIGIN = 'https://www.phawaysport.com';
+
 const NAV = [
   { to: '/', label: 'Inicio', icon: IconHome, end: true },
   { to: '/catalogo', label: 'Catálogo' },
@@ -30,6 +32,7 @@ export function Layout() {
   useEffect(() => {
     setOpen(false);
     window.scrollTo(0, 0);
+    document.querySelector('link[rel=canonical]')?.setAttribute('href', `${CANONICAL_ORIGIN}${pathname}`);
   }, [pathname]);
 
   return (

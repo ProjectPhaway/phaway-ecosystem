@@ -5,10 +5,11 @@ import {
   CatalogController,
 } from './catalog.controller';
 import { CatalogService } from './catalog.service';
+import { SitemapController } from './sitemap.controller';
 
 @Module({
   imports: [AuthModule],
-  controllers: [CatalogController, AdminProductsController],
+  controllers: [CatalogController, AdminProductsController, SitemapController],
   providers: [CatalogService],
   exports: [CatalogService],
 })
