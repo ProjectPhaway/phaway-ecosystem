@@ -71,9 +71,7 @@ function Hero() {
           deporte.
         </h1>
         <p className="mt-8 max-w-md text-lg leading-relaxed text-graphite">
-          Diseñamos y confeccionamos indumentaria deportiva personalizada para clubes, academias, empresas e instituciones. 
-          Personaliza cada detalle y lleva la identidad de tu equipo a la cancha. 
-          Envíos a todo el Perú.
+          Tu idea se convierte en uniforme. Personalizamos cada diseño con tus colores, insignia, sponsors, nombres y números. ¡Viste a tu equipo con identidad propia!
         </p>
         <div className="mt-9 flex flex-wrap gap-3">
           <Link to="/catalogo" className="btn btn-solid">
@@ -200,12 +198,12 @@ function CustomTeaser() {
             Diseñamos con tu escudo, tus colores y los auspiciadores del equipo. Cada camiseta
             sale con el nombre y número de su jugador.
           </p>
-          <p className="mt-3 font-semibold">Pedido mínimo: 10 unidades.</p>
+          <p className="mt-3 font-semibold">Pedido mínimo: 12 unidades.</p>
           <ol className="mt-8 max-w-lg divide-y divide-ink border-y border-ink">
             {[
-              ['Cuéntanos tu idea', 'Colores, escudo, cantidades y tallas por dama y varón.'],
-              ['Aprueba el diseño', 'Te enviamos la propuesta y ajustamos hasta que quede.'],
-              ['Recíbelo en casa', 'Pagas 50% al iniciar y 50% al recibir. Enviamos por agencia.'],
+              ['Cuéntanos tu idea', 'Indícanos colores, insignia y cantidades. Contamos con guía de tallas para damas y varones para facilitar tu elección.'],
+              ['Aprueba el diseño', 'Te presentamos una propuesta personalizada y coordinamos los ajustes hasta lograr el diseño que deseas.'],
+              ['Recíbelo en casa', 'Con el 50% de adelanto iniciamos la producción. El saldo se cancela al finalizar, previa evidencia fotográfica. Con el pedido totalmente pagado, lo enviamos a la agencia para su recojo.'],
             ].map(([title, text], i) => (
               <li key={title} className="flex gap-5 py-4">
                 <span className="display w-10 text-3xl text-spark tabular-nums">{i + 1}</span>
@@ -286,43 +284,55 @@ function StoreSection() {
 
 function ShippingSection() {
   return (
-    <section className="relative overflow-hidden border-y border-line bg-ink py-16 text-paper" aria-labelledby="ship-title">
+    <section className="relative overflow-hidden border-y border-line bg-ink py-16 text-paper md:py-24" aria-labelledby="ship-title">
       <div aria-hidden="true" className="drift pointer-events-none absolute left-10 top-10 size-72 rounded-full bg-spark/30 blur-3xl" />
+      <div aria-hidden="true" className="pointer-events-none absolute -bottom-32 right-0 size-[28rem] rounded-full bg-spark/15 blur-3xl" />
       <div className="relative mx-auto max-w-[90rem] px-4 sm:px-8">
-        <div className="flex flex-wrap items-end justify-between gap-6">
-          <div>
-            <span className="inline-flex items-center gap-2 border border-paper/30 px-3 py-1.5 text-xs font-semibold uppercase tracking-wider">
-              <IconTruck className="size-3.5" />
-              Envíos
-            </span>
-            <h2 id="ship-title" className="display mt-4 text-5xl md:text-6xl">
-              A todo el Perú.
-            </h2>
-            <p className="mt-4 max-w-lg text-paper/70">
-              Despachamos por las principales agencias del país. Elige la que tengas más cerca
-              y te damos el código de rastreo apenas sale tu pedido.
-            </p>
-          </div>
-          <a href={buildWhatsAppUrl('Hola Phaway, quiero coordinar un envío a provincia.')} target="_blank" rel="noopener noreferrer" className="btn btn-spark">
-            Coordinar envío
-          </a>
-        </div>
+        <span className="inline-flex items-center gap-2 border border-paper/30 px-3 py-1.5 text-xs font-semibold uppercase tracking-wider">
+          <IconTruck className="size-3.5" />
+          Envíos
+        </span>
+        <h2 id="ship-title" className="display mt-4 text-5xl md:text-6xl">
+          A todo el Perú.
+        </h2>
+        <p className="mt-4 max-w-lg text-paper/70">
+          Despachamos por las principales agencias del país. Elige la que tengas más cerca
+          y te damos el código de rastreo apenas sale tu pedido.
+        </p>
+        <a
+          href={buildWhatsAppUrl('Hola Phaway, quiero coordinar un envío a provincia.')}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="btn btn-spark mt-7 w-full shadow-[0_0_40px_-8px] shadow-spark/70 sm:w-auto"
+        >
+          Coordinar envío
+        </a>
 
-        <ul className="mt-10 grid gap-5 sm:grid-cols-3">
+        <ul className="mt-12 grid gap-5 sm:grid-cols-3">
           {SHIPPING_PARTNERS.map((agency, i) => {
             const Icon = i === 2 ? IconBus : i === 0 ? IconPackage : IconTruck;
             return (
-              <li key={agency.name} className="group relative border border-paper/15 bg-paper/5 p-6 transition-colors hover:border-spark/60 hover:bg-paper/10">
-                <div className="flex items-center gap-4">
-                  <span className="grid size-14 place-items-center rounded-full border border-paper/20 bg-spark/10 text-spark">
-                    <Icon className="size-7" />
-                  </span>
-                  <div>
-                    <p className="text-xs font-semibold uppercase tracking-wider text-paper/60">Agencia</p>
-                    <p className="text-xl font-bold">{agency.name}</p>
+              <li key={agency.name}>
+                <a
+                  href={buildWhatsAppUrl(`Hola Phaway, quiero coordinar un envío por ${agency.name}.`)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="group block h-full border border-paper/15 bg-paper/5 p-6 transition-all duration-300 hover:-translate-y-1 hover:border-spark hover:bg-paper/10 hover:shadow-[0_0_40px_-10px] hover:shadow-spark/60 focus-visible:border-spark motion-reduce:transition-none motion-reduce:hover:translate-y-0"
+                >
+                  <div className="flex items-center gap-4">
+                    <span className="grid size-14 place-items-center rounded-full border border-paper/20 bg-spark/10 text-spark transition-all duration-300 group-hover:border-spark group-hover:bg-spark group-hover:text-paper">
+                      <Icon className="size-7 transition-transform duration-300 group-hover:translate-x-1 group-hover:-rotate-6 motion-reduce:transform-none" />
+                    </span>
+                    <div>
+                      <p className="text-xs font-semibold uppercase tracking-wider text-paper/60">Agencia</p>
+                      <p className="text-xl font-bold">{agency.name}</p>
+                    </div>
                   </div>
-                </div>
-                <p className="mt-4 text-sm text-paper/70">{agency.note}</p>
+                  <p className="mt-4 text-sm text-paper/70">{agency.note}</p>
+                  <p className="mt-5 text-sm font-semibold text-spark-300 transition-colors group-hover:text-paper">
+                    Enviar por {agency.name}
+                  </p>
+                </a>
               </li>
             );
           })}

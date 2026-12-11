@@ -27,7 +27,7 @@ function CustomModels() {
   return (
     <section className="mx-auto max-w-[90rem] px-4 pb-16 pt-4 sm:px-8" aria-labelledby="models-title">
       <h2 id="models-title" className="display text-4xl md:text-5xl">Modelos para personalizar</h2>
-      <p className="mt-3 text-graphite">Pedido mínimo: 10 unidades.</p>
+      <p className="mt-3 text-graphite">Pedido mínimo: 12 unidades.</p>
       <div className="mt-8">
         <ProductGrid products={data} />
       </div>
@@ -42,7 +42,7 @@ function Fabrics() {
         <h2 id="fabrics-title" className="display text-4xl md:text-5xl">Elige tu tela</h2>
         <p className="mt-3 max-w-xl text-graphite">
           Tres telas, tres precios. Elige con cuál quieres tu uniforme y te enviamos la cotización.
-          Pedido mínimo: 10 unidades.
+          Pedido mínimo: 12 unidades.
         </p>
         <ul className="mt-8 grid gap-4 md:grid-cols-3">
           {FABRICS.map((f, i) => (
@@ -91,7 +91,7 @@ export function CustomPage() {
               Camisetas, shorts y chalecos sublimados con tu escudo, tus colores y el nombre y
               número de cada jugador. Para clubes, colegios, empresas y campeonatos.
             </p>
-            <p className="mt-3 font-semibold">Pedido mínimo: 10 unidades.</p>
+            <p className="mt-3 font-semibold">Pedido mínimo: 12 unidades.</p>
             <a href={buildWhatsAppUrl(QUOTE_MESSAGE)} target="_blank" rel="noopener noreferrer" className="btn btn-whatsapp mt-6">
               Cotizar por WhatsApp
             </a>

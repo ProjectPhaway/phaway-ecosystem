@@ -37,7 +37,7 @@ export function ContactPage() {
           <h2 className="text-xl font-bold">Envíos y pagos</h2>
           <ul className="mt-3 max-w-md space-y-3 text-graphite">
             <li>Enviamos a todo el Perú por agencia. El costo del envío depende del destino.</li>
-            <li>Uniformes personalizados (mínimo 10 unidades): 50% de adelanto para iniciar y 50% al momento de la entrega.</li>
+            <li>Uniformes personalizados (mínimo 12 unidades): 50% de adelanto para iniciar y 50% al momento de la entrega.</li>
             <li>Productos de catálogo y liquidación: se reservan por WhatsApp y se confirman con el pago.</li>
           </ul>
 
