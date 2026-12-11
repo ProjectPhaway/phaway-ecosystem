@@ -6,7 +6,7 @@
   "outputDirectory": "apps/web/dist",
   "rewrites": [
     { "source": "/sitemap.xml", "destination": "https://api.phawaysport.com/sitemap.xml" },
-    { "source": "/(.*)", "destination": "/index.html" }
+    { "source": "/((?!assets/).*)", "destination": "/index.html" }
   ],
   "headers": [
     {

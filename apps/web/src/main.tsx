@@ -9,6 +9,29 @@ import './index.css';
 // Inicializar Sentry antes que cualquier render.
 initSentry();
 
+// Tras un deploy, una pestaña abierta pide archivos de la version anterior que ya no existen:
+// se recarga una sola vez para traer la version nueva.
+const RELOAD_KEY = 'phaway-chunk-reload';
+window.addEventListener('vite:preloadError', (event) => {
+  try {
+    if (sessionStorage.getItem(RELOAD_KEY)) return;
+    sessionStorage.setItem(RELOAD_KEY, '1');
+  } catch {
+    return;
+  }
+  event.preventDefault();
+  window.location.reload();
+});
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    try {
+      sessionStorage.removeItem(RELOAD_KEY);
+    } catch {
+      /* almacenamiento bloqueado */
+    }
+  }, 10_000);
+});
+
 const queryClient = new QueryClient({
   defaultOptions: { queries: { staleTime: 60_000, retry: 1 } },
 });
