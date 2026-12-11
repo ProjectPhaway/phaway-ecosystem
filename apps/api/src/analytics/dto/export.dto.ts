@@ -1,6 +1,6 @@
 import { IsIn } from 'class-validator';
 
-export type AnalyticsReport =
+type AnalyticsReport =
   | 'daily-sales'
   | 'top-products'
   | 'orders-by-status'

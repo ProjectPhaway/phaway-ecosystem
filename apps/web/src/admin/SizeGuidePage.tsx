@@ -184,8 +184,7 @@ export function SizeGuidePage() {
           <li>Imagen horizontal o cuadrada, mínimo 800 px de ancho para que se lea en el modal.</li>
           <li>Mostrar las medidas en centímetros (ancho, largo, manga, etc.) por talla S, M, L, XL.</li>
           <li>Fondo claro y texto oscuro: así se lee bien en celulares con brillo bajo.</li>
-          <li>Si tus prendas usan tallas distintas por tipo (camisetas vs pantalones), separá bloques
-            dentro de la misma imagen hasta que agreguemos guías por categoría en Fase 2.</li>
+          <li>Para un modelo con medidas propias (por ejemplo, niño o cuello camisero), sube su guía al editar el producto.</li>
         </ul>
       </section>
     </div>

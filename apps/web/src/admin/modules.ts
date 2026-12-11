@@ -22,7 +22,7 @@ import {
  * Para agregar un modulo nuevo: agregar su entry aqui y su ruta en router.tsx.
  */
 
-export interface ModuleItem {
+interface ModuleItem {
   label: string;
   path: string;
   icon: LucideIcon;
@@ -31,7 +31,7 @@ export interface ModuleItem {
   stubNote?: string;
 }
 
-export interface ModuleCategory {
+interface ModuleCategory {
   id: string;
   title: string;
   items: ModuleItem[];
@@ -43,7 +43,7 @@ const CATALOG: readonly UserRole[] = ['admin', 'marketing'] as const;
 const SALES: readonly UserRole[] = ['admin', 'marketing', 'vendedor'] as const;
 const COUPONS: readonly UserRole[] = ['admin', 'marketing'] as const;
 
-export const moduleTree: ModuleCategory[] = [
+const moduleTree: ModuleCategory[] = [
   {
     id: 'inicio',
     title: 'Inicio',

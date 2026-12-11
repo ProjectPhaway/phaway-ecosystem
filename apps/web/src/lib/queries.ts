@@ -6,7 +6,7 @@ import { api, type ProductFilters } from './api-client';
 import { authSession } from './auth-session';
 
 /** Claves de cache centralizadas para invalidar de forma consistente. */
-export const queryKeys = {
+const queryKeys = {
   categories: ['categories'] as const,
   products: (f: ProductFilters) => ['products', f] as const,
   product: (slug: string) => ['product', slug] as const,
@@ -152,7 +152,7 @@ export function useChangePassword() {
 
 // ---------- Usuarios del panel (admin) ----------
 
-export const usersKeys = {
+const usersKeys = {
   list: ['admin', 'users'] as const,
   invitations: ['admin', 'users', 'invitations'] as const,
 };
@@ -214,7 +214,7 @@ export function useDeleteUser() {
 
 // ---------- Analytics ----------
 
-export const analyticsKeys = {
+const analyticsKeys = {
   kpis: (threshold?: number) => ['analytics', 'kpis', threshold ?? null] as const,
   dailySales: (days: number) => ['analytics', 'daily-sales', days] as const,
   topProducts: (days: number, limit: number) => ['analytics', 'top-products', days, limit] as const,
@@ -275,7 +275,7 @@ export function useLowStock(threshold = 3) {
 
 // ---------- Clientes (derivados) ----------
 
-export const customersKeys = {
+const customersKeys = {
   list: (q?: string) => ['admin', 'customers', q ?? ''] as const,
   detail: (phone: string) => ['admin', 'customers', 'detail', phone] as const,
 };
@@ -299,7 +299,7 @@ export function useCustomerDetail(phone: string | null) {
 
 // ---------- Cupones ----------
 
-export const couponsKeys = {
+const couponsKeys = {
   list: ['admin', 'coupons'] as const,
 };
 

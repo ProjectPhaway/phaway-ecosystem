@@ -4,7 +4,7 @@ import type { Request } from 'express';
 import type { UserRole } from '../generated/prisma/client';
 import type { AuthUser } from './jwt-payload';
 
-export const ROLES_META_KEY = 'phaway:roles';
+const ROLES_META_KEY = 'phaway:roles';
 
 /** Lista blanca de roles permitidos para el handler/controller. */
 export const Roles = (...roles: UserRole[]) => SetMetadata(ROLES_META_KEY, roles);

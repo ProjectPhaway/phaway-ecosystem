@@ -9,10 +9,10 @@ export const ORDER_STATUSES = [
   'delivered',
   'cancelled',
 ] as const;
-export type OrderStatusValue = (typeof ORDER_STATUSES)[number];
+type OrderStatusValue = (typeof ORDER_STATUSES)[number];
 
 /** Efecto sobre el inventario al pasar de un estado a otro. */
-export type StockEffect = 'deduct' | 'restore' | 'none';
+type StockEffect = 'deduct' | 'restore' | 'none';
 
 /**
  * Maquina de estados de un pedido.
