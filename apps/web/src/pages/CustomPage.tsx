@@ -133,11 +133,10 @@ export function CustomPage() {
           </div>
           <figure className="self-center">
             <video
-              className="w-full bg-paper/10"
-              src="/media/proceso.mp4"
-              poster="/personalizados/fuego.jpg"
+              className="mx-auto max-h-[80vh] w-auto max-w-full bg-paper/10"
+              src="/media/paris-clip-voz1.mp4"
+              poster="/media/paris-clip-voz1-poster.jpg"
               controls
-              muted
               playsInline
               preload="none"
             >
