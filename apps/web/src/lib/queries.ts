@@ -142,6 +142,24 @@ export function useUpdateSizeGuide() {
   });
 }
 
+/** Video del proceso que se muestra en el inicio (editable desde el panel). */
+export function useHomeVideo() {
+  return useQuery({
+    queryKey: ['settings', 'home-video'] as const,
+    queryFn: () => api.getHomeVideo(),
+    staleTime: 5 * 60_000,
+  });
+}
+
+export function useUpdateHomeVideo() {
+  const qc = useQueryClient();
+  return useMutation({
+    mutationFn: ({ url, posterUrl }: { url: string | null; posterUrl: string | null }) =>
+      api.setHomeVideo(url, posterUrl),
+    onSuccess: (data) => qc.setQueryData(['settings', 'home-video'], data),
+  });
+}
+
 /** Cambia la contrasena del usuario autenticado. */
 export function useChangePassword() {
   return useMutation({

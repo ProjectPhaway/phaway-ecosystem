@@ -9,6 +9,7 @@ import type {
   CustomerSummaryDto,
   DailySalesPoint,
   DashboardKpis,
+  HomeVideo,
   LoginResponse,
   LowStockRow,
   OrderDto,
@@ -189,6 +190,13 @@ export class ApiClient {
     return url;
   }
 
+  async uploadVideo(file: File): Promise<string> {
+    const form = new FormData();
+    form.append('file', file);
+    const { url } = await this.request<{ url: string }>('POST', '/admin/uploads/video', form);
+    return url;
+  }
+
   // ---------- Cuenta ----------
 
   async changePassword(currentPassword: string, newPassword: string): Promise<void> {
@@ -356,6 +364,14 @@ export class ApiClient {
 
   async setSizeGuide(url: string | null): Promise<SizeGuide> {
     return this.request<SizeGuide>('PUT', '/admin/settings/size-guide', { url });
+  }
+
+  async getHomeVideo(): Promise<HomeVideo> {
+    return this.request<HomeVideo>('GET', '/settings/home-video');
+  }
+
+  async setHomeVideo(url: string | null, posterUrl: string | null): Promise<HomeVideo> {
+    return this.request<HomeVideo>('PUT', '/admin/settings/home-video', { url, posterUrl });
   }
 
   // ---------- Base ----------

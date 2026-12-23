@@ -207,6 +207,13 @@ export interface SizeGuide {
   updatedAt: string | null;
 }
 
+/** Video del proceso que se muestra en el inicio (se sube desde el panel). */
+export interface HomeVideo {
+  url: string | null;
+  posterUrl: string | null;
+  updatedAt: string | null;
+}
+
 /** Usuario del panel visto desde la lista admin. */
 export interface AdminUserDto {
   id: string;

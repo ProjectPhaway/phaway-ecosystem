@@ -3,6 +3,7 @@ import { ProductGrid } from '../components/ProductGrid';
 import { FABRICS } from '../config';
 import { formatPrice } from '../lib/product-view';
 import { useProducts } from '../lib/queries';
+import { ProcessVideo } from '../components/ProcessVideo';
 
 const QUOTE_MESSAGE = 'Hola Phaway, quiero cotizar uniformes personalizados para mi equipo.';
 
@@ -132,16 +133,7 @@ export function CustomPage() {
             </ol>
           </div>
           <figure className="self-center">
-            <video
-              className="mx-auto max-h-[80vh] w-auto max-w-full bg-paper/10"
-              src="/media/paris-clip-voz1.mp4"
-              poster="/media/paris-clip-voz1-poster.jpg"
-              controls
-              playsInline
-              preload="none"
-            >
-              Tu navegador no puede reproducir este video.
-            </video>
+            <ProcessVideo />
             <figcaption className="mt-3 text-sm text-paper/60">Del diseño a la prenda terminada.</figcaption>
           </figure>
         </div>

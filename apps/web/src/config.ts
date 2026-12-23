@@ -54,3 +54,9 @@ export const SHIPPING_PARTNERS = [
   { name: 'Olva Courier', note: 'Entrega a domicilio' },
   { name: 'Cruz del Sur Cargo', note: 'Rutas largas y provincias' },
 ] as const;
+
+/** Video del proceso que viene con la página: se muestra mientras no se suba otro desde el panel. */
+export const FALLBACK_PROCESS_VIDEO = {
+  url: '/media/paris-clip-voz1.mp4',
+  posterUrl: '/media/paris-clip-voz1-poster.jpg',
+};

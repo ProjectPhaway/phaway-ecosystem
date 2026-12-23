@@ -15,6 +15,7 @@ import {
   IconTruck,
 } from '../components/icons';
 import { CategoryTile } from '../components/CategoryTile';
+import { ProcessVideo } from '../components/ProcessVideo';
 import { ProductCard } from '../components/ProductCard';
 import { ScrollIntro } from '../components/ScrollIntro';
 import { DressedTeams, TeamsStrip } from '../components/TeamsStrip';
@@ -33,6 +34,7 @@ export function HomePage() {
       <TeamsStrip />
       <DressedTeams />
       <CustomTeaser />
+      <ProcessSection />
       <StoreSection />
       <ShippingSection />
       <Reasons />
@@ -223,6 +225,42 @@ function CustomTeaser() {
             </Link>
           </div>
         </div>
+      </div>
+    </section>
+  );
+}
+
+function ProcessSection() {
+  return (
+    <section className="water-dark relative overflow-hidden" aria-labelledby="process-title">
+      <div aria-hidden="true" className="drift pointer-events-none absolute -left-20 top-10 size-96 rounded-full bg-spark/40 blur-3xl" />
+      <div className="relative mx-auto grid max-w-[90rem] items-center gap-12 px-4 py-20 sm:px-8 lg:grid-cols-2">
+        <div>
+          <span className="inline-flex items-center gap-2 border border-spark/50 bg-paper/10 px-3 py-1.5 text-xs font-semibold uppercase tracking-wider">
+            <IconSpark className="size-3.5" />
+            Detrás de cada camiseta
+          </span>
+          <h2 id="process-title" className="display mt-4 text-5xl md:text-7xl">
+            Así lo
+            <br />
+            hacemos.
+          </h2>
+          <p className="mt-6 max-w-md text-lg leading-relaxed text-paper/70">
+            Del diseño a la prenda terminada: mira paso a paso cómo personalizamos los uniformes
+            de tu equipo.
+          </p>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <a href={buildWhatsAppUrl(QUOTE_MESSAGE)} target="_blank" rel="noopener noreferrer" className="btn btn-spark">
+              Cotiza tu uniforme
+            </a>
+            <Link to="/personalizados" className="btn btn-outline border-paper text-paper hover:bg-paper hover:text-ink">
+              Ver personalizados
+            </Link>
+          </div>
+        </div>
+        <figure>
+          <ProcessVideo className="shadow-2xl shadow-spark/30" />
+        </figure>
       </div>
     </section>
   );

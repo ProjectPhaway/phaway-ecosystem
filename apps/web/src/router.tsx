@@ -21,6 +21,7 @@ const OrdersPage = lazy(() => import('./admin/OrdersPage').then((m) => ({ defaul
 const NewOrderPage = lazy(() => import('./admin/NewOrderPage').then((m) => ({ default: m.NewOrderPage })));
 const OrderDetailPage = lazy(() => import('./admin/OrderDetailPage').then((m) => ({ default: m.OrderDetailPage })));
 const SizeGuidePage = lazy(() => import('./admin/SizeGuidePage').then((m) => ({ default: m.SizeGuidePage })));
+const HomeVideoPage = lazy(() => import('./admin/HomeVideoPage').then((m) => ({ default: m.HomeVideoPage })));
 const PerfilPage = lazy(() => import('./admin/PerfilPage').then((m) => ({ default: m.PerfilPage })));
 const ForgotPasswordPage = lazy(() => import('./admin/ForgotPasswordPage').then((m) => ({ default: m.ForgotPasswordPage })));
 const ResetPasswordPage = lazy(() => import('./admin/ResetPasswordPage').then((m) => ({ default: m.ResetPasswordPage })));
@@ -71,6 +72,7 @@ export const router = createBrowserRouter([
         ),
       },
       { path: 'guia-tallas', element: <SizeGuidePage /> },
+      { path: 'video-inicio', element: <HomeVideoPage /> },
       { path: 'ventas', element: <OrdersPage /> },
       { path: 'ventas/nuevo', element: <NewOrderPage /> },
       { path: 'ventas/:id', element: <OrderDetailPage /> },

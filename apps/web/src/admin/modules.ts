@@ -13,6 +13,7 @@ import {
   Trophy,
   UserCircle,
   Users,
+  Video,
 } from 'lucide-react';
 
 /**
@@ -70,6 +71,7 @@ const moduleTree: ModuleCategory[] = [
         icon: Ruler,
         roles: CATALOG,
       },
+      { label: 'Video del inicio', path: '/admin/video-inicio', icon: Video, roles: CATALOG },
     ],
   },
   {
