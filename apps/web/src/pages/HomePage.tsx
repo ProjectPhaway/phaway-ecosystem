@@ -205,7 +205,7 @@ function CustomTeaser() {
             {[
               ['Cuéntanos tu idea', 'Indícanos colores, insignia y cantidades. Contamos con guía de tallas para damas y varones para facilitar tu elección.'],
               ['Aprueba el diseño', 'Te presentamos una propuesta personalizada y coordinamos los ajustes hasta lograr el diseño que deseas.'],
-              ['Recíbelo en casa', 'Con el 50% de adelanto iniciamos la producción. El saldo se cancela al finalizar, previa evidencia fotográfica. Con el pedido totalmente pagado, lo enviamos a la agencia para su recojo.'],
+              ['Producción y envío', 'Con el 50% de adelanto iniciamos la producción. El saldo se cancela al finalizar, previa evidencia fotográfica. Con el pedido totalmente pagado, lo enviamos a la agencia para su recojo.'],
             ].map(([title, text], i) => (
               <li key={title} className="flex gap-5 py-4">
                 <span className="display w-10 text-3xl text-spark tabular-nums">{i + 1}</span>
@@ -383,7 +383,7 @@ function ShippingSection() {
 function Reasons() {
   const items = [
     { Icon: IconTruck, title: 'Envíos a todo el Perú', text: 'Despachamos por agencia a tu ciudad, con seguimiento del pedido.' },
-    { Icon: IconShield, title: 'Pago 50/50', text: 'En uniformes personalizados pagas la mitad al iniciar y la otra mitad al recibir.' },
+    { Icon: IconShield, title: 'Pago 50/50', text: 'En uniformes personalizados pagas la mitad al iniciar y la otra mitad al finalizar.' },
     { Icon: IconSpark, title: 'Sublimado que dura', text: 'La tinta se funde con la fibra: colores, nombres y números siguen intactos lavado tras lavado, sin cuartearse ni despegarse.' },
   ];
   return (
